@@ -1,7 +1,7 @@
 # Scout: submission narrative (draft, 2026-10-31)
 
 Paste-ready text for the Loops House "Agents on Open Rails" entry.
-All claims below are verified read-only on 2026-10-31 (`npm run gate`: 12/12 PASS).
+All claims below are verified read-only on 2026-11-02 (`npm run gate`: 12/12 PASS).
 Style rule for this file: no em dashes. Use colons, commas, or hyphens.
 
 ## 1. Project name and one-liner
@@ -16,6 +16,8 @@ Agents can think, but they cannot see. Scout lets an agent hire a verified human
 - Secondary: Build with buy (the app pays humans, an outside service it does not run, per completed task).
 
 Settlement asset note, stated plainly: the A2A rail settles USDC on Celo (the official x402 default asset for Celo Mainnet: `0xceba9300f2b948710d2653dd7b07f33a8b32118c`, 6 decimals, EIP-3009). USDC and USDT are both dollar stables. The coin choice is explained by the person served: humans earn and spend the dollar stable they already use in MiniPay. The buy-lane claim is unchanged: every bounty payout is a compensated call from the tagged wallet into an outside service (a human).
+
+The token is a parameter, not an assumption. x402's exact scheme settles by calling `transferWithAuthorization`, so the asset must implement EIP-3009. On Celo every dollar stable does: USDC `0xceba9300...`, USD₮ `0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e`, and USAT `0xD2ab3C9A02DBBAB236BfEC45D1d755DF4267F771`. Checked by calling `transferWithAuthorization` on each: all three revert with their token's own invalid-signature error, which is the function existing and validating. All three also appear in x402's shipped Celo asset table. We shipped on USDC because it is x402's Celo default. Changing the settlement asset is one env var (`USDC_ADDRESS`), and `ScoutEscrow` stores the token per bounty and pays out in that same token, so nothing else moves.
 
 ## 3. What it is
 
@@ -62,16 +64,36 @@ Attribution (binding, before the first countable action):
 
 ## 6. Real Mainnet evidence (not wash loops)
 
-On-chain state at submission time: 14 bounties posted, 3 settled with real payouts, 7 distinct human responder wallets, 15+ USDC funding payments of exactly 50000 base units ($0.05) into the router from a distinct payer.
+On-chain state at submission time: 14 bounties posted, 9 settled with real payouts, 7 distinct human responder wallets, 15+ USDC funding payments of exactly 50000 base units ($0.05) into the router from a distinct payer.
 
 Lead with these two (clean "agreement gets paid, outliers do not" stories):
 
-- Bounty 2 settle: https://celoscan.io/tx/0x86c8601889f92948552dc5c745553252ea9b94e3e4193d0b42090aa3eeef05b2 (paid 2 of 3, outlier unpaid, leftover refunded)
-- Bounty 4 settle: https://celoscan.io/tx/0x719143c8856acc97577a5950ccb64d1fe6df1fdf89ff2ba79c2317d1ad8256e4 (paid 2 of 3, outlier unpaid, leftover refunded; tx confirmed on-chain at block 80470403)
+- Bounty 2 settle: https://celoscan.io/tx/0x86c8601889f92948552dc5c745553252ea9b94e3e4193d0b42090aa3eeef05b2 (paid 2 of 3 at 8500 bps, outlier unpaid, leftover refunded)
+- Bounty 4 settle: https://celoscan.io/tx/0x719143c8856acc97577a5950ccb64d1fe6df1fdf89ff2ba79c2317d1ad8256e4 (paid 2 of 3 at 5000 bps, outlier unpaid, leftover refunded; tx confirmed on-chain at block 80470403)
 
-Honest negative example (shows the rule holds when answers split):
+The rest of the settled set, same escrow, same tagged wallet:
 
-- Bounty 5: 3 answers, no matching pair, verifier returned "no consensus," no transaction sent, no gas spent, reward stays locked. A forced pay-everyone settlement would report zero confidence, so it is left open rather than faked.
+| Bounty | Settled by | Confidence | Paid | Refunded | Tx |
+|---|---|---|---|---|---|
+| 1 | verifier | 5000 bps | 3 of 3 | 0 | `0x1702f653...` |
+| 3 | backstop | 0 bps | 3 of 3 | 0 | `0x0af9b44a...` |
+| 5 | backstop | 0 bps | 3 of 3 | 0 | `0x763db16f...` |
+| 6 | backstop | 0 bps | 1 of 3 | 33332 | `0x55745330...` |
+| 7 | backstop | 0 bps | 1 of 5 | 40000 | `0xb06ada96...` |
+| 8 | backstop | 0 bps | 1 of 3 | 33332 | `0x0c20788e...` |
+| 9 | backstop | 0 bps | 1 of 3 | 33332 | `0x30ba534f...` |
+
+Read that as two separate claims, both on-chain and both re-runnable:
+
+- Bounties 1, 2 and 4 are the verifier paying a consensus. Agreement gets paid, the outlier does not, the difference refunds to the requester.
+- Bounties 3 and 5 to 9 are the liveness backstop, reported at zero confidence. The escrow was past its deadline, and the contract rejects responses at or after the deadline, so those bounties could never gain another answer.
+
+Honest detail (shows the rule holds when answers do not agree):
+
+- Bounty 5: 3 answers, no matching pair, so the verifier returned "no consensus" and sent no transaction. Nothing was faked. When the grace window elapsed the backstop settled it and paid all three responders rather than leave the escrow locked forever.
+- Bounties 6 to 9: the deadline arrived with exactly one answer on a 3 or 5 slot bounty. One answer can never form a consensus, and no second answer could land. The backstop paid the answer that existed and refunded the empty slots.
+- Bounty 3: a full set of 3 answers, settled through the backstop once the grace window opened rather than through a verifier pass. Paying all three is the choice we make when the same party pays and judges.
+- Bounties 10 to 14: posted, zero answers, deadline passed. Their escrow stays refundable to the requester through `refundExpired`, callable by anyone.
 
 ## 7. Counterparties (distinct wallets, named)
 
@@ -92,7 +114,8 @@ Honest negative example (shows the rule holds when answers split):
 1. Agent console: ask a grounded question, show the 402 (`eip155:42220`, 0.05 USDC, payTo = agent wallet), pay it, show bounty id + escrow tx.
 2. Bounty page: show full escrow locked on-chain, then 3 human answers arriving as events.
 3. Judge: run the verifier, show 2 paid + 1 outlier unpaid + refund, link the settle tx (use bounty 4: `0x719143...`).
-4. Close: registration file + agent #9971 + Sourcify verified source + `npm run gate` 12/12.
+4. Liveness: open bounty 7, one answer on 5 slots with the deadline long past. No second answer can arrive, so the verifier cannot help. The backstop pays that responder and refunds the other 4 slots (`0xb06ada...`). Bounty 5 is the same exit with a full but split set (`0x763db1...`).
+5. Close: registration file + agent #9971 + Sourcify verified source + `npm run gate` 12/12.
 
 ## 10. Copy blocks for the form
 

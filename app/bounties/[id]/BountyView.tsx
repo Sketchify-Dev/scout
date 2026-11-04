@@ -7,7 +7,7 @@ import { btn } from '@/lib/styles';
 import { Money } from '@/components/Currency';
 import { useNetwork } from '@/components/useNetwork';
 import { VerdictTheater, type TheaterVerdict } from '@/components/VerdictTheater';
-import { phaseOf, shortAddr, timeLeft, type ChainStatus, type Phase } from '@/lib/scout';
+import { canForceSettle, phaseOf, shortAddr, timeLeft, type ChainStatus, type Phase } from '@/lib/scout';
 
 interface Detail {
   bountyId: string;
@@ -138,6 +138,11 @@ export function BountyView({ params }: { params: Promise<{ id: string }> }) {
   }, [load]);
 
   const phase = detail ? phaseOf({ ...detail, forced: detail.settlement?.forced }, now) : null;
+  // Past the deadline the contract rejects new answers, so a short set can never
+  // grow into a consensus. The grace window is the honest way out of that dead end.
+  const pastDeadline = detail ? now >= detail.deadline : false;
+  const graceOpen = detail ? canForceSettle(detail.deadline, now) : false;
+  const verifierSaidNoConsensus = settleNote != null && !settleNote.settled && !settleNote.error;
 
   const verdict = useMemo<TheaterVerdict | null>(() => {
     if (!detail?.settlement) return null;
@@ -163,6 +168,23 @@ export function BountyView({ params }: { params: Promise<{ id: string }> }) {
       await load();
     } catch (e) {
       setSettleNote({ settled: false, error: e instanceof Error ? e.message : 'Verifier failed.' });
+    } finally {
+      setSettling(false);
+    }
+  };
+
+  const runForceSettle = async () => {
+    setSettling(true);
+    setSettleNote(null);
+    try {
+      const res = await fetch(`/api/bounty/${encodeURIComponent(id)}/force-settle`, { method: 'POST' });
+      const body = (await res.json()) as { error?: string; hint?: string };
+      if (!res.ok) {
+        throw new Error([body.error, body.hint].filter(Boolean).join(' ') || `Force-settle failed (${res.status}).`);
+      }
+      await load();
+    } catch (e) {
+      setSettleNote({ settled: false, error: e instanceof Error ? e.message : 'Force-settle failed.' });
     } finally {
       setSettling(false);
     }
@@ -258,8 +280,9 @@ export function BountyView({ params }: { params: Promise<{ id: string }> }) {
                   {settleNote.error ?? settleNote.reason ?? 'The verifier could not reach a consensus.'}
                   {!settleNote.error && (
                     <span className="mt-2 block">
-                      No transaction was sent and no gas was spent: the answers did not agree, so there is
-                      nothing to pay. The escrowed reward stays locked until matching answers arrive.
+                      {pastDeadline
+                        ? 'No transaction was sent and no gas was spent. The deadline has passed, so no further answers can arrive: the escrow stays locked until someone force-settles it.'
+                        : 'No transaction was sent and no gas was spent: the answers did not agree, so there is nothing to pay. The escrowed reward stays locked until matching answers arrive.'}
                       {settleNote.summary && <span className="mt-1 block font-mono text-[12px]">{settleNote.summary}</span>}
                     </span>
                   )}
@@ -315,11 +338,24 @@ export function BountyView({ params }: { params: Promise<{ id: string }> }) {
                   )}
                   {phase === 'ready' && (
                     <>
-                      <button type="button" onClick={() => void runVerifier()} disabled={settling} className={`${btn.primary} w-full`}>
-                        {settling ? 'Verifier is judging...' : 'Run the verifier'}
-                      </button>
+                      {graceOpen && verifierSaidNoConsensus ? (
+                        <button type="button" onClick={() => void runForceSettle()} disabled={settling} className={`${btn.primary} w-full`}>
+                          {settling ? 'Settling...' : 'Force-settle'}
+                        </button>
+                      ) : (
+                        <button type="button" onClick={() => void runVerifier()} disabled={settling} className={`${btn.primary} w-full`}>
+                          {settling ? 'Verifier is judging...' : 'Run the verifier'}
+                        </button>
+                      )}
+                      {graceOpen && !verifierSaidNoConsensus && (
+                        <button type="button" onClick={() => void runForceSettle()} disabled={settling} className={`${btn.secondary} w-full`}>
+                          Force-settle instead
+                        </button>
+                      )}
                       <p className="text-xs leading-relaxed text-faint">
-                        Compares the answers, pays the ones that agree, and records the verdict on-chain.
+                        {graceOpen
+                          ? 'The deadline passed, so no further answers can arrive. Force-settling pays the answers already here at zero confidence and refunds the unfilled slots.'
+                          : 'Compares the answers, pays the ones that agree, and records the verdict on-chain.'}
                       </p>
                     </>
                   )}

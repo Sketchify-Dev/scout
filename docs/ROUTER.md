@@ -11,6 +11,14 @@ demo read endpoint is `GET /api/bounty/<id>`, and the frontend (next) calls both
   `{ bountyId, escrowTxHash, settlement, pricing }` after settling first and
   posting the bounty to `ScoutEscrow` second.
 - `GET /api/bounty/<id>` returns escrow state. Unpaid, for the demo UI.
+- `POST /api/bounty/<id>/settle` runs the verifier: consensus pays on-chain,
+  a split returns `{ settled: false }` and sends no transaction.
+- `POST /api/bounty/<id>/force-settle` is the liveness backstop. Past
+  `deadline + 3 days` on an unsettled bounty with at least one answer, it pays
+  every responder at zero confidence and refunds the unfilled slots. Same
+  permissionless rule as the contract; the route guards on eligibility, not
+  identity. Bounties with zero answers are refused here (`refundExpired` path).
+- `GET /api/cron/auto-settle` is the daily sweep, gated by `CRON_SECRET`.
 
 ## Modes
 

@@ -55,6 +55,13 @@ const escrowAbi = [
     outputs: [],
   },
   {
+    type: 'function',
+    name: 'forceSettle',
+    stateMutability: 'nonpayable',
+    inputs: [{ name: 'bountyId', type: 'uint256' }],
+    outputs: [],
+  },
+  {
     type: 'event',
     name: 'BountyCreated',
     inputs: [
@@ -296,6 +303,31 @@ export async function settleBounty(opts: {
       opts.confidenceBps,
       opts.consensusAnswerHash,
     ],
+  });
+  const txHash = await signer.sendTransaction({
+    to: cfg.escrow,
+    data,
+  });
+  await publicClientFor(cfg).waitForTransactionReceipt({ hash: txHash });
+  return txHash;
+}
+
+/**
+ * The liveness backstop, callable by anyone once the deadline plus grace has
+ * elapsed on an unsettled bounty that has at least one answer. Pays every
+ * responder at zero confidence and refunds unfilled slots: the humans did the
+ * work, so a verifier that found no consensus must not strand their earnings.
+ */
+export async function forceSettleBounty(opts: {
+  cfg: RouterConfig;
+  signer: RouterSigner;
+  bountyId: bigint;
+}): Promise<`0x${string}`> {
+  const { cfg, signer } = opts;
+  const data = encodeFunctionData({
+    abi: escrowAbi,
+    functionName: 'forceSettle',
+    args: [opts.bountyId],
   });
   const txHash = await signer.sendTransaction({
     to: cfg.escrow,

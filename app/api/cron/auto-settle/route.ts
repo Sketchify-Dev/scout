@@ -20,6 +20,8 @@ const MAX_PER_TICK = 5;
  * least one answer, run the same verifyBounty the manual button uses:
  * consensus pays on-chain, a split is reported and left open. Bounties with
  * no answers are never touched (refundExpired remains the manual path).
+ * A split past the contract's grace window is not stranded: POST
+ * /api/bounty/<id>/force-settle is the backstop that pays responders.
  * Guarded by CRON_SECRET so only the scheduler can trigger it.
  */
 export async function GET(request: NextRequest) {

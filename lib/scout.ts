@@ -6,6 +6,18 @@
 export type ChainStatus = 'None' | 'Open' | 'Settled' | 'Refunded';
 
 /**
+ * Mirrors `ScoutEscrow.SETTLEMENT_GRACE`. Past a bounty's deadline no further
+ * answers can land, so an unsettled bounty with too few answers to reach
+ * consensus is stranded. After this window anyone may force-settle it.
+ */
+export const SETTLEMENT_GRACE_SECONDS = 3 * 24 * 60 * 60;
+
+/** True once the verifier has had its window and the backstop is open to anyone. */
+export function canForceSettle(deadline: number, nowSec = Math.floor(Date.now() / 1000)): boolean {
+  return nowSec >= deadline + SETTLEMENT_GRACE_SECONDS;
+}
+
+/**
  * The lifecycle a person sees, derived from chain state plus the clock.
  * The contract has only three live states; the in-between phases matter to
  * people (is it still taking answers? is it waiting on the verifier?).
