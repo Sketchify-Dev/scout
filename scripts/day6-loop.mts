@@ -9,7 +9,7 @@
  *
  * Prereqs:
  * - .env has CHAIN_ID=42220, PRIVY_* set, CELO_RPC_URL reachable.
- * - Router wallet (PRIVY_WALLET_ADDRESS) holds >= $2 USDC (two $1 hops)
+ * - Router wallet (PRIVY_WALLET_ADDRESS) holds >= $0.10 USDC (two $0.05 sales batch to the minimum)
  *   plus a little CELO for gas. A $0.05 x402 sale alone cannot fund hops.
  * - DAY6_RESPONDENT_KEYS: two comma-separated private keys for the answerers.
  *   They must be INDEPENDENT wallets (named friend, own gas). Never the
@@ -88,9 +88,9 @@ const usdcBal = (await pub.readContract({
   functionName: 'balanceOf',
   args: [routerAddr],
 })) as bigint;
-console.log(`Router USDC: ${usdcBal} (need >= 2_000_000 = $2 for two $1 hops)`);
-if (usdcBal < 2_000_000n) {
-  console.log('WARNING: router USDC below $2. The two-hop Textile leg will fail hop 2 minimum.');
+console.log(`Router USDC: ${usdcBal} (need >= 100000 = $0.10 for two $0.05 hops)`);
+if (usdcBal < 100_000n) {
+  console.log('WARNING: router USDC below $0.10. The two-hop Textile leg will fail hop 2 minimum.');
 }
 
 const escrowAbi = [

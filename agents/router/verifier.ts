@@ -93,7 +93,7 @@ export async function verifyBounty(
 
   // Textile payout leg (Track 1). Off by default, TEXTILE_ENABLED=true to enable.
   // After escrow settles in USDC, convert USDC->cNGN and transfer to responders.
-  // Textile min is ~$1, so single $0.05 bounties report pending (batch needed).
+  // Textile preview accepts $0.10, so two $0.05 bounties batch to the minimum.
   let textile: VerifyOutcome['textile'];
   if (cfg.textileEnabled && cfg.chainId === 42220) {
     try {
@@ -105,7 +105,7 @@ export async function verifyBounty(
         const sellAmount = BigInt(paidResponders.length) * BigInt(status.rewardPerResponse || '50000');
         if (sellAmount < cfg.textileMinBatch) {
           textile = {
-            pending: `Batch below $1 minimum (${sellAmount} < ${cfg.textileMinBatch}). Accumulate more settled bounties then convert.`,
+            pending: `Batch below $0.10 minimum (${sellAmount} < ${cfg.textileMinBatch}). Accumulate more settled bounties then convert.`,
           };
         } else {
           const result = await payRespondersInCNGN({

@@ -47,7 +47,7 @@ export const TOKEN_DECIMALS: Record<string, number> = {
     cNGN: 6,
 };
 
-export const TEXTILE_MIN_SELL = BigInt(1_000_000); // 1 USDT, 6 decimals
+export const TEXTILE_MIN_SELL = BigInt(100_000); // 0.10 token. Preview accepts $0.10; RFQ /request enforces minSellAmount, so the code trusts it.
 
 export interface TextileQuote {
     rfqId: string;
@@ -279,7 +279,7 @@ export async function payRespondersInCNGN(opts: {
 
     if (sellAmount < TEXTILE_MIN_SELL) {
         throw new Error(
-            `Textile min sell is 1 token (1000000 units). Got ${sellAmount}. ` +
+            `Textile min sell is 0.10 token (100000 units). Got ${sellAmount}. ` +
             'Batch settled bounties until the total reaches $1 before converting.',
         );
     }
@@ -305,7 +305,7 @@ export async function payRespondersInCNGN(opts: {
  if (usdtAmount < TEXTILE_MIN_SELL) {
  throw new Error(
  `Hop 1 (USDC->USDT) yielded only ${usdtAmount} USDT units, below the ` +
- '1 USDT minimum for hop 2 (USDT->cNGN). Fund a larger batch.',
+ '0.10 USDT minimum for hop 2 (USDT->cNGN). Fund a larger batch.',
  );
  }
  const hop2Quote = await requestQuote({
