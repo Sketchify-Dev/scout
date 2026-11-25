@@ -11,7 +11,6 @@ import {
 
 export interface VerifyOutcome {
   bountyId: string;
-  /** 'settled' paid consensus on-chain; 'open' left the bounty untouched. */
   result: 'settled' | 'open' | 'skip';
   reason?: string;
   summary?: string;
@@ -22,14 +21,14 @@ export interface VerifyOutcome {
   settleTxHash?: string;
   builderTag?: string;
   skipped?: string;
+  textile?: {
+    rfqId: string;
+    swapTx: string;
+    buyAmount: string;
+    transfers: Array<{ to: string; amount: string; txHash: string }>;
+  } | { pending: string };
 }
 
-/**
- * Judge one bounty and settle it when consensus exists. Empty consensus
- * settles nothing: the bounty stays open and the caller reports why.
- * Shared by the manual POST route and the auto-settle cron so both paths
- * judge, pay, and report identically.
- */
 export async function verifyBounty(
   cfg: RouterConfig,
   id: string,
@@ -91,6 +90,48 @@ export async function verifyBounty(
     consensusAnswerHash,
   });
 
+  // Textile payout leg (Track 1). Off by default, TEXTILE_ENABLED=true to enable.
+  // After escrow settles in USDC, convert USDC->cNGN and transfer to responders.
+  // Textile min is ~$1, so single $0.05 bounties report pending (batch needed).
+  let textile: VerifyOutcome['textile'];
+  if (cfg.textileEnabled && cfg.chainId === 42220) {
+    try {
+      const { payRespondersInCNGN, TOKENS_42220 } = await import('./textile');
+      const paidResponders = verdict.consensusIndices
+        .map((i) => byIndex.get(i)?.responder)
+        .filter(Boolean) as `0x${string}`[];
+      if (paidResponders.length > 0) {
+        const sellAmount = BigInt(paidResponders.length) * BigInt(status.rewardPerResponse || '50000');
+        if (sellAmount < cfg.textileMinBatch) {
+          textile = {
+            pending: `Batch below $1 minimum (${sellAmount} < ${cfg.textileMinBatch}). Accumulate more settled bounties then convert.`,
+          };
+        } else {
+          const result = await payRespondersInCNGN({
+            cfg,
+            signer: signer as never,
+            sellToken: TOKENS_42220.USDC,
+            sellAmount,
+            responders: paidResponders.map((to) => ({ address: to, weight: BigInt(1) })),
+          });
+          textile = {
+            rfqId: result.conversion.rfqId,
+            swapTx: result.conversion.swapTx,
+            buyAmount: result.conversion.buyAmount,
+            transfers: result.transfers.map((t) => ({
+              to: t.to,
+              amount: t.amount.toString(),
+              txHash: t.txHash,
+            })),
+          };
+        }
+      }
+    } catch (err) {
+      console.error('[textile] payout leg failed, settlement stands:', err);
+      textile = { pending: err instanceof Error ? err.message : 'Textile payout leg failed.' };
+    }
+  }
+
   return {
     bountyId: id,
     result: 'settled',
@@ -104,10 +145,10 @@ export async function verifyBounty(
     verdictSource: verdict.source,
     settleTxHash: txHash,
     builderTag: cfg.builderTag,
+    textile,
   };
 }
 
-/** Test hook and cron entry: verify with the ambient server config. */
 export async function verifyBountyWithEnv(id: string): Promise<VerifyOutcome> {
   return verifyBounty(getConfig(), id);
 }

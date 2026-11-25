@@ -40,6 +40,7 @@ export async function POST(
     }
     return Response.json({
       settled: true,
+      textile: outcome.textile,
       bountyId: outcome.bountyId,
       paid: outcome.paid,
       answers: outcome.answers,

@@ -41,6 +41,8 @@ export interface RouterConfig {
   privyWalletAddress: Address | null;
   /** First block to scan for Scout events. Defaults to earliest when unset. */
   escrowDeployBlock: bigint | undefined;
+  textileEnabled: boolean;
+  textileMinBatch: bigint;
 }
 
 function required(name: string): string {
@@ -127,6 +129,10 @@ export function getConfig(): RouterConfig {
     escrowDeployBlock: process.env.SCOUT_ESCROW_DEPLOY_BLOCK
       ? BigInt(process.env.SCOUT_ESCROW_DEPLOY_BLOCK)
       : undefined,
+    textileEnabled: process.env.TEXTILE_ENABLED === 'true',
+    textileMinBatch: process.env.TEXTILE_MIN_BATCH
+      ? BigInt(process.env.TEXTILE_MIN_BATCH)
+      : BigInt(1_000_000),
   };
   return cached;
 }
