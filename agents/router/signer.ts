@@ -82,6 +82,13 @@ export class PrivySigner implements RouterSigner {
 }
 
 export async function getSigner(cfg: RouterConfig): Promise<RouterSigner> {
+  // Altana session-key path takes priority when enabled so the agent never
+  // touches the admin key. Everything downstream of RouterSigner is
+  // unchanged whether the signer is Altana, Privy, or local.
+  if (cfg.altanaEnabled) {
+    const { createAltanaSigner } = await import('./altana');
+    return createAltanaSigner(cfg);
+  }
   if (cfg.privyWalletId) return PrivySigner.create(cfg);
   return new LocalSigner(cfg);
 }

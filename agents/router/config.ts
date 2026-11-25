@@ -43,6 +43,10 @@ export interface RouterConfig {
   escrowDeployBlock: bigint | undefined;
   textileEnabled: boolean;
   textileMinBatch: bigint;
+  altanaEnabled: boolean;
+  altanaSessionKey: `0x${string}` | null;
+  altanaSessionJson: string | null;
+  altanaAdminPrivateKey: `0x${string}` | null;
 }
 
 function required(name: string): string {
@@ -133,6 +137,10 @@ export function getConfig(): RouterConfig {
     textileMinBatch: process.env.TEXTILE_MIN_BATCH
       ? BigInt(process.env.TEXTILE_MIN_BATCH)
       : BigInt(1_000_000),
+    altanaEnabled: process.env.ALTANA_ENABLED === 'true',
+    altanaSessionKey: (process.env.ALTANA_SESSION_KEY ?? null) as `0x${string}` | null,
+    altanaSessionJson: process.env.ALTANA_SESSION_JSON ?? null,
+    altanaAdminPrivateKey: (process.env.ALTANA_ADMIN_PRIVATE_KEY ?? null) as `0x${string}` | null,
   };
   return cached;
 }

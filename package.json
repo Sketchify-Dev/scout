@@ -12,6 +12,7 @@
     "prove-tag": "node scripts/verify-attribution.mts"
   },
   "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
     "@celo/attribution-tags": "^0.5.0",
     "@privy-io/node": "^0.37.0",
     "@privy-io/react-auth": "^3.51.0",
