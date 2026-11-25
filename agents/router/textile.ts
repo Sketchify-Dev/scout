@@ -14,7 +14,9 @@ import type { RouterSigner } from './signer';
  * Base: https://api.textilecredit.com/v2
  *
  * Key constraints from research:
- * - Minimum ~$1 notional on mainnet (minSellAmount 1000000 for USDT->cNGN).
+ * - Corridor reality (probed live 2026-11-25): there is NO direct USDC->cNGN
+ * corridor on 42220. Only USDT->cNGN plus USDC->USDT exist. The payout leg
+ * therefore runs two hops: USDC->USDT then USDT->cNGN (payRespondersInCNGN).
  *   $0.05 bounties cannot convert individually. We batch: accumulate
  *   settled USDC until >= $1, then convert once and split cNGN pro-rata.
  * - Quotes live ~26s (expiresAt). Client timeout must be 75s.
@@ -93,18 +95,23 @@ const TAKER_CONTROL_DOMAIN = {
 
 /**
  * Build TakerControl proof. The signer must support signTypedData.
- * LocalSigner (privateKeyToAccount) does. PrivySigner needs verification.
- * For now this throws a clear error if signTypedData is missing, so the
- * caller knows to use a local key or extend the Privy signer.
+ * PrivySigner (createViemAccount) and LocalSigner expose it. AltanaSigner
+ * does not: its SDK only signs app digests via signOrderTypedData, which
+ * yields an ERC-1271 wrapped signature the Textile verifier rejects.
+ * Run the Textile leg under Privy, or add Altana-aware proof signing.
  */
-export async function buildTakerProof(signer: RouterSigner & { signTypedData?: Function }) {
-    if (typeof signer.signTypedData !== 'function') {
-        throw new Error(
-            'Textile takerProof requires signTypedData on the signer. ' +
-            'LocalSigner supports it. PrivySigner: add signTypedData via createViemAccount signTypedData, ' +
-            'or use TEXTILE_LOCAL_KEY env for a throwaway key (Sepolia only, never mainnet).',
-        );
-    }
+export type TypedDataSigner = RouterSigner & { signTypedData?: Function };
+
+export async function buildTakerProof(signer: TypedDataSigner) {
+ if (typeof signer.signTypedData !== 'function') {
+ throw new Error(
+ 'Textile takerProof requires signTypedData on the signer. ' +
+ 'PrivySigner and LocalSigner provide it. AltanaSigner does not: ' +
+ 'its SDK signs only app digests via signOrderTypedData, which produces ' +
+ 'an ERC-1271 wrapped signature the Textile verifier rejects. ' +
+ 'Run the Textile leg under Privy, or add Altana-aware proof signing.',
+ );
+ }
     const nonce = Buffer.alloc(32);
     crypto.getRandomValues(nonce);
     const issuedAt = BigInt(Date.now());
@@ -128,7 +135,7 @@ export async function buildTakerProof(signer: RouterSigner & { signTypedData?: F
  */
 export async function requestQuote(opts: {
     cfg: RouterConfig;
-    signer: RouterSigner & { signTypedData?: Function };
+    signer: TypedDataSigner;
     sellToken: Address;
     buyToken: Address;
     sellAmount: bigint;
@@ -259,12 +266,13 @@ export async function transferCNGN(opts: {
  */
 export async function payRespondersInCNGN(opts: {
     cfg: RouterConfig;
-    signer: RouterSigner & { signTypedData?: Function };
+    signer: TypedDataSigner;
     sellToken: Address;
     sellAmount: bigint;
     responders: Array<{ address: Address; weight: bigint }>; // weight = share of total
 }): Promise<{
     conversion: TextilePayoutResult;
+ hop1?: TextilePayoutResult;
     transfers: Array<{ to: Address; amount: bigint; txHash: string }>;
 }> {
     const { cfg, signer, sellToken, sellAmount, responders } = opts;
@@ -275,6 +283,60 @@ export async function payRespondersInCNGN(opts: {
             'Batch settled bounties until the total reaches $1 before converting.',
         );
     }
+
+ // Two-hop when the caller sells USDC: no USDC->cNGN corridor exists on
+ // 42220 (probed 2026-11-25, USDC->cNGN returns corridor_unavailable).
+ // USDC->USDT then USDT->cNGN, each with its own tagged RFQ.
+ if (sellToken.toLowerCase() === TOKENS_42220.USDC.toLowerCase()) {
+ const hop1Quote = await requestQuote({
+ cfg,
+ signer,
+ sellToken: TOKENS_42220.USDC,
+ buyToken: TOKENS_42220.USDT,
+ sellAmount,
+ });
+ const hop1 = await executeQuote({
+ cfg,
+ signer,
+ quote: hop1Quote,
+ builderTag: cfg.builderTag,
+ });
+ const usdtAmount = BigInt(hop1.buyAmount);
+ if (usdtAmount < TEXTILE_MIN_SELL) {
+ throw new Error(
+ `Hop 1 (USDC->USDT) yielded only ${usdtAmount} USDT units, below the ` +
+ '1 USDT minimum for hop 2 (USDT->cNGN). Fund a larger batch.',
+ );
+ }
+ const hop2Quote = await requestQuote({
+ cfg,
+ signer,
+ sellToken: TOKENS_42220.USDT,
+ buyToken: TOKENS_42220.cNGN,
+ sellAmount: usdtAmount,
+ });
+ const conversion = await executeQuote({
+ cfg,
+ signer,
+ quote: hop2Quote,
+ builderTag: cfg.builderTag,
+ });
+ const totalWeight = responders.reduce((s2, r) => s2 + r.weight, BigInt(0));
+ const buyAmount = BigInt(conversion.buyAmount);
+ const transfers: Array<{ to: Address; amount: bigint; txHash: string }> = [];
+ for (const r of responders) {
+ const amount = (buyAmount * r.weight) / totalWeight;
+ if (amount === BigInt(0)) continue;
+ const txHash = await transferCNGN({ cfg, signer, to: r.address, amount });
+ transfers.push({ to: r.address, amount, txHash });
+ }
+ return {
+ conversion: { ...conversion, sellAmount: sellAmount.toString() },
+ hop1: { rfqId: hop1.rfqId, approvalTx: hop1.approvalTx, swapTx: hop1.swapTx, buyAmount: hop1.buyAmount, sellAmount: hop1.sellAmount },
+ transfers,
+ };
+ }
+
 
     const quote = await requestQuote({
         cfg,

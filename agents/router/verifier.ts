@@ -22,6 +22,7 @@ export interface VerifyOutcome {
   builderTag?: string;
   skipped?: string;
   textile?: {
+ hop1SwapTx?: string;
     rfqId: string;
     swapTx: string;
     buyAmount: string;
@@ -117,6 +118,7 @@ export async function verifyBounty(
           textile = {
             rfqId: result.conversion.rfqId,
             swapTx: result.conversion.swapTx,
+ hop1SwapTx: result.hop1?.swapTx,
             buyAmount: result.conversion.buyAmount,
             transfers: result.transfers.map((t) => ({
               to: t.to,
