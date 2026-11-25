@@ -47,6 +47,7 @@ export interface RouterConfig {
   altanaSessionKey: `0x${string}` | null;
   altanaSessionJson: string | null;
   altanaAdminPrivateKey: `0x${string}` | null;
+ buyEnabled: boolean;
 }
 
 function required(name: string): string {
@@ -141,6 +142,7 @@ export function getConfig(): RouterConfig {
     altanaSessionKey: (process.env.ALTANA_SESSION_KEY ?? null) as `0x${string}` | null,
     altanaSessionJson: process.env.ALTANA_SESSION_JSON ?? null,
     altanaAdminPrivateKey: (process.env.ALTANA_ADMIN_PRIVATE_KEY ?? null) as `0x${string}` | null,
+ buyEnabled: process.env.BUY_ENABLED === 'true',
   };
   return cached;
 }

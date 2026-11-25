@@ -5,14 +5,14 @@ export interface BountyQuote {
   responsesRequired: number;
   ttlSeconds: number;
   rationale: string;
-  source: 'stub' | 'agentrouter';
+  source: 'stub' | 'agentrouter' | 'buy';
 }
 
 export interface ConsensusVerdict {
   consensusIndices: number[];
   confidenceBps: number;
   summary: string;
-  source: 'stub' | 'agentrouter';
+  source: 'stub' | 'agentrouter' | 'buy';
 }
 
 /**
@@ -283,10 +283,59 @@ export class AnthropicDecider implements Decider {
   }
 }
 
+/**
+ * buy-leg decider (Track 1 input leg). Tries the buy lane first (paid
+ * inference from the tagged router wallet, tx hash logged), then the
+ * hosted brain, then the stub.
+ */
+export class BuyDecider implements Decider {
+ private readonly next: Decider;
+ constructor(private readonly cfg: RouterConfig, next: Decider) { this.next = next; }
+ async quote(question: string): Promise<BountyQuote> {
+  const { buyChat, buyConfigured } = await import('./buy');
+  if (!buyConfigured(this.cfg)) return this.next.quote(question);
+  try {
+   const r = await buyChat(
+    this.cfg,
+    'You price micro-bounties for human ground-truth tasks. Reply with JSON only: {"priceUsdc": "0.05", "responsesRequired": 3, "ttlSeconds": 86400, "rationale": "..."}. Prices are USDC between 0.01 and 1.00. Prefer 2 to 5 responses and a TTL between 1 hour and 7 days.',
+    `Question: ${question}`,
+   );
+   return {
+    priceUsdc: toPrice(r.parsed.priceUsdc, this.cfg.defaultPriceUsdc),
+    responsesRequired: toCount(r.parsed.responsesRequired, this.cfg.defaultResponses),
+    ttlSeconds: toTtl(r.parsed.ttlSeconds, this.cfg.defaultTtlSeconds),
+    rationale: typeof r.parsed.rationale === 'string' ? r.parsed.rationale : 'buy quote.',
+    source: 'buy',
+   };
+  } catch { return this.next.quote(question); }
+ }
+ async judge(question: string, answers: string[]): Promise<ConsensusVerdict> {
+  const { buyChat, buyConfigured } = await import('./buy');
+  if (!buyConfigured(this.cfg)) return this.next.judge(question, answers);
+  try {
+   const r = await buyChat(
+    this.cfg,
+    'You judge whether human answers to a ground-truth question agree. Reply with JSON only: {"consensusIndices": [0, 2], "confidenceBps": 6667, "summary": "..."}. Indices refer to the answers array order. confidenceBps is 0 to 10000. Return an empty array with 0 confidence when nothing agrees.',
+    `Question: ${question}\nAnswers:\n${answers.map((a, i) => `${i}: ${a}`).join('\n')}`,
+   );
+   const consensusIndices = toIndices(r.parsed.consensusIndices, answers.length);
+   return {
+    consensusIndices,
+    confidenceBps: toConfidence(r.parsed.confidenceBps, consensusIndices.length > 0),
+    summary: typeof r.parsed.summary === 'string' ? r.parsed.summary : 'buy verdict.',
+    source: 'buy',
+   };
+  } catch { return this.next.judge(question, answers); }
+ }
+}
+
 export function getDecider(cfg: RouterConfig): Decider {
-  if (cfg.agentRouterKey) {
-    if (cfg.brainProtocol === 'anthropic') return new AnthropicDecider(cfg);
-    return new AgentRouterDecider(cfg);
-  }
-  return new StubDecider(cfg);
+ let next: Decider;
+ if (cfg.agentRouterKey) {
+  next = cfg.brainProtocol === 'anthropic' ? new AnthropicDecider(cfg) : new AgentRouterDecider(cfg);
+ } else {
+  next = new StubDecider(cfg);
+ }
+ if (cfg.buyEnabled) return new BuyDecider(cfg, next);
+ return next;
 }
