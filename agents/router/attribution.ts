@@ -8,7 +8,7 @@ import { codeFromRepo } from '@celo/attribution-tags';
  * no call site can forget it. This module only guards the code value.
  *
  * Gotcha: our code is platform-assigned by Loops House for this entry
- * (`celo_0107eaa60597`), not derived from the GitHub slug. A stale or
+ * (`celo_b69952d23f53`), not derived from the GitHub slug. A stale or
  * mistyped code tags transactions that credit nobody, and nothing on-chain
  * reports it. ATTRIBUTION_REPO is an optional extra guard: when set, the
  * router refuses to start unless the code matches the slug's derivation.

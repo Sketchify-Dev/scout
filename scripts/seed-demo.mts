@@ -112,7 +112,7 @@ function need(name: string): string {
   return value;
 }
 
-const builderTag = process.env.BUILDER_TAG ?? 'celo_0107eaa60597';
+const builderTag = process.env.BUILDER_TAG ?? 'celo_b69952d23f53';
 const usdc = need('USDC_ADDRESS') as `0x${string}`;
 const escrow = need('SCOUT_ESCROW_ADDRESS') as `0x${string}`;
 const ttlSeconds = Number(process.env.BOUNTY_TTL_SECONDS ?? '86400');

@@ -105,7 +105,7 @@ const pub = createPublicClient({ chain: celo, transport });
 // The register() call is a real Mainnet send from the agent wallet, so it
 // carries the ERC-8021 builder tag like every other countable transaction.
 const wallet = createWalletClient({ account, chain: celo, transport }).extend(
-  withAttribution('celo_0107eaa60597'),
+  withAttribution('celo_b69952d23f53'),
 );
 
 const owned = await pub.readContract({ address: IDENTITY_REGISTRY, abi, functionName: 'balanceOf', args: [walletAddress] });

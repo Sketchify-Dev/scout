@@ -19,7 +19,7 @@ function flagValue(name: string): string | null {
 }
 
 const APP = (flagValue('--app') ?? process.env.APP_URL ?? 'https://scout-black-gamma.vercel.app').replace(/\/+$/, '');
-const BUILDER_TAG = process.env.BUILDER_TAG ?? 'celo_0107eaa60597';
+const BUILDER_TAG = process.env.BUILDER_TAG ?? 'celo_b69952d23f53';
 const PAY_TO = (process.env.ROUTER_PAY_TO ?? '0xf6C95fE38eFbcBdf2Faffa4A21b256033CA84cD5').toLowerCase();
 const ESCROW = process.env.SCOUT_ESCROW_ADDRESS ?? '0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6';
 const REPUTATION = process.env.SCOUT_REPUTATION_ADDRESS ?? '0x29bb83558cd52dc1001dcf76706dccb42f92752f';

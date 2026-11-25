@@ -120,7 +120,7 @@ writeFileSync(
   JSON.stringify(
     {
       chainId: chain.id,
-      builderTag: 'celo_0107eaa60597',
+      builderTag: 'celo_b69952d23f53',
       deployer: walletAddress,
       owner,
       verifier,

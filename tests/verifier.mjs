@@ -63,7 +63,7 @@ describe('REQUESTER_PRIVATE_KEY format rule (mirrors route check)', () => {
 describe('attribution code rule (mirrors assertBuilderCode)', () => {
   const valid = (c) => typeof c === 'string' && c.length > 0 && c.startsWith('celo_');
   it('accepts celo_-namespaced codes', () => {
-    assert.equal(valid('celo_0107eaa60597'), true);
+    assert.equal(valid('celo_b69952d23f53'), true);
   });
   it('rejects empty and foreign codes', () => {
     assert.equal(valid(''), false);

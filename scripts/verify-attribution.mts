@@ -23,7 +23,7 @@ function flagValue(name: string): string | null {
 const txArg = flagValue('--tx');
 const bountyArg = flagValue('--bounty');
 
-const EXPECTED = process.env.BUILDER_TAG ?? 'celo_0107eaa60597';
+const EXPECTED = process.env.BUILDER_TAG ?? 'celo_b69952d23f53';
 const ESCROW = (process.env.SCOUT_ESCROW_ADDRESS ?? '0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6') as `0x${string}`;
 const RPC = process.env.CELO_RPC_URL ?? 'https://forno.celo.org';
 

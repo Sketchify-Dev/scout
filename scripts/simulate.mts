@@ -32,7 +32,7 @@ import {
 } from 'viem';
 
 const RPC = process.env.SIM_RPC_URL ?? 'http://127.0.0.1:8545';
-const TAG = 'celo_0107eaa60597';
+const TAG = 'celo_b69952d23f53';
 
 interface Artifact {
   abi: Abi;

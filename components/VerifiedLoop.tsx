@@ -53,7 +53,7 @@ export function VerifiedLoop() {
         {short(ESCROW)} <span aria-hidden className="text-faint">↗</span>
       </a>,
     ],
-    ['Builder code', <span key="t" className="font-mono">celo_0107eaa60597</span>],
+    ['Builder code', <span key="t" className="font-mono">celo_b69952d23f53</span>],
   ];
   return (
     <section

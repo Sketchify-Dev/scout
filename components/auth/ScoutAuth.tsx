@@ -19,7 +19,7 @@ import { celo } from 'viem/chains';
 
 const APP_ID = process.env.NEXT_PUBLIC_PRIVY_APP_ID ?? '';
 const ESCROW = (process.env.NEXT_PUBLIC_SCOUT_ESCROW ?? '') as `0x${string}`;
-const BUILDER_TAG = process.env.NEXT_PUBLIC_BUILDER_TAG ?? 'celo_0107eaa60597';
+const BUILDER_TAG = process.env.NEXT_PUBLIC_BUILDER_TAG ?? 'celo_b69952d23f53';
 /** Settlement asset for person-to-person sends (Mainnet USDC). Same value as the API's table default. */
 const USDC = (process.env.NEXT_PUBLIC_USDC ?? '0xcebA9300f2b948710d2653dD7B07f33A8B32118C') as `0x${string}`;
 /** Set only for fork rehearsals, so embedded wallets broadcast to the local fork. */

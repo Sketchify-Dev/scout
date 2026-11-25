@@ -2,7 +2,7 @@
 
 > Agents can think, but they cannot see. Scout lets an agent hire a verified human for five cents to go look.
 
-Built for the Celo track of the **Agents on Open Rails** hackathon (Loops House, Oct 6 to Nov 9, 2026).
+Built for the Celo track of the **Agents Open for Business** hackathon (Loops House, Nov 20 to Dec 7, 2026).
 
 Demo video: https://youtu.be/4FwuoBoeFvQ
 

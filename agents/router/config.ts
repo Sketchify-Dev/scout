@@ -96,7 +96,7 @@ export function getConfig(): RouterConfig {
 
   const privyWalletAddress = process.env.PRIVY_WALLET_ADDRESS ?? null;
 
-  const builderTag = process.env.BUILDER_TAG ?? 'celo_0107eaa60597';
+  const builderTag = process.env.BUILDER_TAG ?? 'celo_b69952d23f53';
   const attributionRepo = process.env.ATTRIBUTION_REPO ?? null;
   assertBuilderCode(builderTag, attributionRepo);
 

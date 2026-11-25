@@ -298,7 +298,7 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-col gap-1.5 font-mono text-[11px] text-faint sm:items-end">
           <span>Agents on Open Rails · Celo track</span>
-          <span>ERC-8021 builder code celo_0107eaa60597</span>
+          <span>ERC-8021 builder code celo_b69952d23f53</span>
           <span>x402 payments · ERC-8004 identity</span>
         </div>
       </div>
