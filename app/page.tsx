@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { HeroTheater } from '@/components/HeroTheater';
 import { Reveal } from '@/components/Reveal';
 import { VerifiedLoop } from '@/components/VerifiedLoop';
+import { AltanaRevoke } from '@/components/AltanaRevoke';
 import { btn } from '@/lib/styles';
 
 const STEPS = [
@@ -93,7 +94,14 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {/* Problem */}
+      {/* Altana session demo */}
+ <Reveal>
+ <div className="pt-8">
+ <AltanaRevoke />
+ </div>
+ </Reveal>
+
+ {/* Problem */}
       <Reveal>
       <section className="grid gap-8 border-t border-line py-20 lg:grid-cols-[1fr_1.4fr]">
         <h2 className="font-display text-4xl leading-tight text-ivory sm:text-5xl">
