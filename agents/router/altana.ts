@@ -86,7 +86,11 @@ export class AltanaSigner implements RouterSigner {
 
 function altanaClient(cfg: RouterConfig): Client {
   const network = cfg.chainId === 42220 ? CELO : CELO_SEPOLIA;
-  return createClient({ chains: [network], defaultChainId: cfg.chainId });
+  // appCode puts our ERC-8021 builder tag on every Altana-path transaction
+  // (grant, execute, revoke) as `altana,<builderTag>`. Without this the
+  // session path bypasses the wallet-client withAttribution extension and
+  // sends untagged. SDK ref: client.d.ts `appCode`, attribution.d.ts.
+  return createClient({ chains: [network], defaultChainId: cfg.chainId, appCode: cfg.builderTag });
 }
 
 /**
