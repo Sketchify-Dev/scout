@@ -137,7 +137,7 @@ export function getConfig(): RouterConfig {
     textileEnabled: process.env.TEXTILE_ENABLED === 'true',
     textileMinBatch: process.env.TEXTILE_MIN_BATCH
       ? BigInt(process.env.TEXTILE_MIN_BATCH)
-      : BigInt(100_000),
+ : BigInt(1_000_000),
     altanaEnabled: process.env.ALTANA_ENABLED === 'true',
     altanaSessionKey: (process.env.ALTANA_SESSION_KEY ?? null) as `0x${string}` | null,
     altanaSessionJson: process.env.ALTANA_SESSION_JSON ?? null,
