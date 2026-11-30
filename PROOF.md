@@ -61,11 +61,29 @@ Post-run balances: router holds 1.219465 USDC and ~0.017 CELO.
   floor before converting, and reports `{ pending }` without failing
   settlement below it.
 
+### Rehearsal two-hop execution (COMPLETE on mainnet, 2026-11-30 ~21:17Z)
+
+Sold 1.002 USDC from the router. All six transactions success. cNGN is
+6 decimals like USDC, so 1451884379 units ~= 1451.88 cNGN (~NGNpegged).
+
+| Step | Tx | Block |
+|---|---|---|
+| Hop 1 approval (USDC to Textile reactor) | 0xaca321d2a68e8dcf2ebab261e7baf5b66549d61b39d6b05bbfd44944c1482bd4 | 84172546 |
+| Hop 1 swap USDC to USDT, tagged (rfq_Tfe67jMkjzKbSHG6, bought 1001675 USDT units) | 0x77562a4ad6911b3b5e748a8c48c761b9fa04c8e2279f22384baf404d9aeb92ac | 84172549 |
+| Hop 2 approval (USDT to Textile reactor) | 0x09aa161101faa6e9094090636d189760795b8bb12307f9cdf577d159f573a801 | 84172554 |
+| Hop 2 swap USDT to cNGN, tagged (rfq_Sco3KD9eEs_aK9Al, bought 1451884379 cNGN units) | 0x660b4fdbb785e684d90f8a9f2da21f8b9b9524b3841148f758cfc6aa7bf657ce | 84172557 |
+| cNGN 725942189 to 0x9Fa0A6E1F031609b7d97C3b7262a550b9C5CC82e | 0x48f6534dd93b2b7915a5835f1412027d5c8c5324cf72b58b06533797db224bc8 | 84172562 |
+| cNGN 725942189 to 0x07DDB5E553Ccdf30187Ff67a05cE0297Aae6E367 | 0x3630799341cfa00c919dbcab5610f3619f8b2640a16e6d6a84c87086310d8cb4 | 84172565 |
+
+Caveat: both cNGN recipients are the router-funded rehearsal wallets, so
+this proves the full mechanic (quote, tagged swaps, pro-rata transfers)
+but does NOT yet count as payout to independent users. The scored rerun
+repeats the same six steps to faucet- or friend-funded wallets.
+
 ### Scored-run Textile slots (to fill)
 
-- Hop 1 USDC to USDT swap tx: PENDING (needs $1.00 settled batch + router CELO)
-- Hop 2 USDT to cNGN swap tx: PENDING (same)
-- cNGN transfers to independent responders: PENDING (same)
+- Hop 1 + hop 2 + cNGN transfers to independent responders: PENDING
+  (mechanic proven above; needs independent wallets + $1.00 settled batch)
 
 ## Track 1: buy leg (paid inference from tagged wallet)
 
