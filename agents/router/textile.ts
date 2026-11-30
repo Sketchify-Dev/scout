@@ -126,7 +126,7 @@ export async function buildTakerProof(signer: TypedDataSigner) {
             issuedAt,
         },
     });
-    return { nonce: `0x${nonce.toString('hex')}`, issuedAt: issuedAt.toString(), signature };
+    return { nonce: `0x${nonce.toString('hex')}`, issuedAt: Number(issuedAt), signature };
 }
 
 /**
