@@ -49,6 +49,17 @@ Faucets (testing only, never scored): CELO and USDt from `faucetdrops.io`
 (Celo Agent Hackathons tracks). Scored conversions and cNGN payouts must use
 real funds, and scored wallets must never be first funded by the builder.
 
+## Track status
+
+- **Track 1 (primary): live on mainnet.** Six-transaction two-hop
+  (USDC to USDT to cNGN + pro-rata transfers) executed and confirmed;
+  see [PROOF.md](./PROOF.md). Scored rerun to independent wallets pending.
+- **Track 4 (co-primary): code-complete, mainnet grant deferred.**
+  Altana signer, grant, revoke, and UI all ship and test green; the live
+  grant attempt priced first-time KeyStore registration at ~18.63 CELO
+  against 0.10 funded, so the operator deferred it rather than risk the
+  gas buffer. Grant script and loader shim are ready for a funded run.
+
 ## Textile two-hop explainer
 
 There is no direct USDC to cNGN corridor on Celo mainnet (`corridor_unavailable`,
