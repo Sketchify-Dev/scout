@@ -93,11 +93,24 @@ repeats the same six steps to faucet- or friend-funded wallets.
 
 ## Track 4: Altana Smart Agentic Wallets
 
-- Status: code-complete (`agents/router/altana.ts`, grant/revoke scripts,
-  `app/api/altana/revoke` + `components/AltanaRevoke.tsx`), not yet
-  executed on mainnet (needs admin key + CELO + USDC, then
-  `npx tsx scripts/grant-altana-session.mts`).
-- Scored-run slots: grant tx, capped session execution tx, revoke tx: PENDING.
+- Status: code-complete and mainnet-attempted. Signer, grant, revoke, and
+  the landing-page Revoke button are implemented (`agents/router/altana.ts`,
+  `scripts/altana-do-grant.mts`, `scripts/revoke-altana-session.mts`,
+  `app/api/altana/revoke` + `components/AltanaRevoke.tsx`); 4/4 Altana unit
+  tests pass. SDK pinned at 1.2.0 per the track update.
+- Mainnet attempt (2026-12-01): wallet
+  0xf4408c2921b39c59808385eC4D1148120B645C06 funded with 0.10 CELO
+  (0x51078acd..., block 84175949, plus a 0.05 top-up). Grant failed with a
+  priced error from the relay: first-time KeyStore registration needs about
+  18.63 CELO, wallet holds 0.10. Nothing was spent on the failed attempt.
+- Tooling fix kept: tsx cannot load the SDK's CJS graph
+  (`ERR_PACKAGE_PATH_NOT_EXPORTED`); `scripts/ts-resolve-shim.mjs` resolves
+  extensionless TS imports under native
+  `node --experimental-strip-types --loader`, and the grant script prints
+  keys before any network call so funds can never strand under lost keys.
+- Scored-run slots: grant tx, capped session execution tx, revoke tx:
+  PENDING (needs ~18.7 CELO funding; deferred by operator decision, Track 1
+  submission proceeds without further CELO risk).
 
 ## x402 sale (A2A leg)
 
