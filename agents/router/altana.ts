@@ -130,7 +130,8 @@ export async function grantAltanaSession(opts: {
   adminPrivateKey: `0x${string}`;
   sessionPrivateKey: `0x${string}`;
   walletAddress?: Address;
-  dailyCap: bigint;
+ dailyCap: bigint;
+ feeToken?: Address;
   expirySecondsFromNow?: number;
 }): Promise<{ walletAddress: Address; serialized: SerializedSession; keyId: string; transactionHash?: string }> {
   const { cfg } = opts;
@@ -158,7 +159,7 @@ export async function grantAltanaSession(opts: {
     signer: adminSigner,
     chainId: cfg.chainId,
     sessionSigner,
-    feeToken: cfg.usdc,
+ feeToken: opts.feeToken ?? cfg.usdc,
     permissions: {
       calls: [...allowedCalls],
       spend: [{ token: cfg.usdc, limit: opts.dailyCap, period: 'day' }],
