@@ -268,7 +268,8 @@ function Composer({
         <p className="font-semibold text-jade">Your answer is on-chain.</p>
         <p className="text-sm leading-relaxed text-stone">
           If it matches what the other contributors report, you will be paid{' '}
-          <Money baseUnits={task.rewardPerResponse} per="USDC" className="text-ivory" /> when the verifier runs.
+          <Money baseUnits={task.rewardPerResponse} per="USDC" className="text-ivory" /> when the verifier runs,
+          converted to cNGN and sent to your wallet.
         </p>
         <div className="flex flex-wrap items-center gap-2 text-xs text-faint">
           transaction <ChainRef value={hash} kind="tx" net={net} />
@@ -314,7 +315,12 @@ function Composer({
       <button type="submit" disabled={!canSubmit || !answer.trim() || state === 'signing'} className={`${btn.primary} h-12 w-full`}>
         {state === 'signing' ? 'Submitting to Celo...' : <span>Submit answer · earn <Money baseUnits={task.rewardPerResponse} /></span>}
       </button>
-      {!canSubmit && <p className="text-center text-xs text-amber">Add gas to your wallet first.</p>}
+      {!canSubmit && (
+          <p className="text-center text-xs leading-relaxed text-amber">
+            Your wallet needs a little CELO for the network fee (under $0.01). Send some to your
+            address, for example from MiniPay or an exchange, then refresh.
+          </p>
+        )}
     </form>
   );
 }
@@ -429,49 +435,6 @@ export function ContributeClient() {
       </header>
 
       <div className="mt-10 flex flex-col gap-10">
-        {!auth.enabled ? (
-          <Notice tone="amber" title="Sign-in is not configured">
-            This deployment has no Privy app id, so contributors cannot sign in yet.
-          </Notice>
-        ) : !auth.ready ? (
-          <Skeleton className="h-28" />
-        ) : !auth.authenticated ? (
-          <section className="flex flex-col items-start gap-4 rounded-3xl border border-line bg-surface p-6">
-            <p className="text-[15px] leading-relaxed text-stone">
-              Sign in with email, phone, or Google. A Celo wallet is created for you; payouts land there.
-            </p>
-            <Link href={`/login?next=${encodeURIComponent(preselect ? `/contribute?bounty=${preselect}` : '/contribute')}`} className={btn.primary}>
-              Sign in to answer
-            </Link>
-          </section>
-        ) : auth.address ? (
-          <>
-            <WalletCard address={auth.address} identity={auth.identity} onBalance={setHasGas} />
-            <ClaimCard address={auth.address} />
-            {mine && mine.length > 0 && (
-              <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line">
-                <div className="bg-obsidian px-4 py-3">
-                  <p className="font-mono text-xl text-ivory">{mine.length}</p>
-                  <p className="text-xs text-faint">Answered</p>
-                </div>
-                <div className="bg-obsidian px-4 py-3">
-                  <p className="font-mono text-xl text-ivory">{mine.filter((c) => c.outcome === 'paid' || c.outcome === 'claimable').length}</p>
-                  <p className="text-xs text-faint">Paid</p>
-                </div>
-                <div className="bg-obsidian px-4 py-3">
-                  <p className="font-mono text-xl text-ivory"><Money baseUnits={earned} /></p>
-                  <p className="text-xs text-faint">Earned</p>
-                </div>
-              </div>
-            )}
-          </>
-        ) : (
-          <Notice title="Setting up your wallet">
-            Your wallet is being created. This usually takes a few seconds; if it takes longer than a
-            minute, sign out and back in.
-          </Notice>
-        )}
-
         <section aria-labelledby="open-tasks" className="flex flex-col gap-4">
           <div className="flex items-baseline justify-between">
             <h2 id="open-tasks" className="text-xl font-semibold text-ivory">
@@ -528,6 +491,7 @@ export function ContributeClient() {
                       <Money baseUnits={t.rewardPerResponse} className="font-mono text-lg text-jade" />
                     </div>
                     <p className="text-[17px] leading-snug text-ivory">{t.question}</p>
+                <p className="text-xs text-faint">Paid in cNGN to your wallet when answers agree.</p>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-faint">
                       <PhaseBadge phase="gathering" />
                       <span className="font-mono">
@@ -562,6 +526,50 @@ export function ContributeClient() {
             })}
           </ul>
         </section>
+
+        {!auth.enabled ? (
+          <Notice tone="amber" title="Sign-in is not configured">
+            This deployment has no Privy app id, so contributors cannot sign in yet.
+          </Notice>
+        ) : !auth.ready ? (
+          <Skeleton className="h-28" />
+        ) : !auth.authenticated ? (
+          <section className="flex flex-col items-start gap-4 rounded-3xl border border-line bg-surface p-6">
+            <p className="text-[15px] leading-relaxed text-stone">
+              Sign in with email, phone, or Google. A Celo wallet is created for you; payouts land there.
+            </p>
+            <Link href={`/login?next=${encodeURIComponent(preselect ? `/contribute?bounty=${preselect}` : '/contribute')}`} className={btn.primary}>
+              Sign in to answer
+            </Link>
+          </section>
+        ) : auth.address ? (
+          <>
+            <WalletCard address={auth.address} identity={auth.identity} onBalance={setHasGas} />
+            <ClaimCard address={auth.address} />
+            {mine && mine.length > 0 && (
+              <div className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-line bg-line">
+                <div className="bg-obsidian px-4 py-3">
+                  <p className="font-mono text-xl text-ivory">{mine.length}</p>
+                  <p className="text-xs text-faint">Answered</p>
+                </div>
+                <div className="bg-obsidian px-4 py-3">
+                  <p className="font-mono text-xl text-ivory">{mine.filter((c) => c.outcome === 'paid' || c.outcome === 'claimable').length}</p>
+                  <p className="text-xs text-faint">Paid</p>
+                </div>
+                <div className="bg-obsidian px-4 py-3">
+                  <p className="font-mono text-xl text-ivory"><Money baseUnits={earned} /></p>
+                  <p className="text-xs text-faint">Earned</p>
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          <Notice title="Setting up your wallet">
+            Your wallet is being created. This usually takes a few seconds; if it takes longer than a
+            minute, sign out and back in.
+          </Notice>
+        )}
+
 
         {auth.authenticated && mine && (
           <section aria-labelledby="my-answers" className="flex flex-col gap-4">
