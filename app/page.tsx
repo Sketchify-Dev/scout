@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { HeroTheater } from '@/components/HeroTheater';
 import { Reveal } from '@/components/Reveal';
 import { VerifiedLoop } from '@/components/VerifiedLoop';
-import { AltanaRevoke } from '@/components/AltanaRevoke';
+import { CorridorProof } from '@/components/CorridorProof';
 import { btn } from '@/lib/styles';
 
 const STEPS = [
@@ -94,12 +94,28 @@ export default function Home() {
         </div>
       </Reveal>
 
-      {/* Altana session demo */}
- <Reveal>
- <div className="pt-8">
- <AltanaRevoke />
- </div>
- </Reveal>
+{/* Track 1: stablecoin corridor proof */}
+<Reveal>
+<div className="pt-8">
+<CorridorProof />
+</div>
+</Reveal>
+
+{/* Track 4: capped session keys, for judges. The live revoke control lives
+in the agent console, not on the marketing surface. */}
+<Reveal>
+<details className="mt-8 rounded-3xl border border-line p-5 sm:p-6">
+<summary className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
+Altana Smart Agentic Wallets · Track 4 · for judges
+</summary>
+<p className="mt-3 max-w-[36rem] text-sm leading-relaxed text-stone">
+The router acts through a capped Altana session key: allowlisted to VerityEscrow plus payout
+tokens, a daily spend cap, expiry after Dec 7, revocable in one transaction. Code-complete and
+tested; the mainnet grant is deferred (first-grant KeyStore registration prices at ~18.63 CELO).
+See PROOF.md for the priced attempt, and the agent console for the live revoke control.
+</p>
+</details>
+</Reveal>
 
  {/* Problem */}
       <Reveal>
