@@ -3,7 +3,7 @@ import { publicClientFor } from './clients';
 import type { RouterConfig } from './config';
 
 /**
- * Read-only views over ScoutEscrow for the explorer and bounty pages.
+ * Read-only views over VerityEscrow for the explorer and bounty pages.
  *
  * Everything here is reconstructed from chain state and event logs, never
  * from session memory, so a bounty page shows the same truth to every

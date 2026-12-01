@@ -48,7 +48,7 @@ export function AltanaRevoke() {
       </h2>
       <p className="mt-3 max-w-[36rem] text-sm leading-relaxed text-stone">
         The router wallet belongs to the operator. The agent only holds a session key limited to the
-        ScoutEscrow and USDC contracts, with a daily spend cap and a hard expiry. The grant lives in the
+        VerityEscrow and USDC contracts, with a daily spend cap and a hard expiry. The grant lives in the
         Altana KeyStore on Celo mainnet. This button revokes that session in one tx. The next bounty call
         then fails, and the failure is shown instead of a receipt.
       </p>

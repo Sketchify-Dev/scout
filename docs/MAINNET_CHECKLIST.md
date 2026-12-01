@@ -1,4 +1,4 @@
-# Scout: Mainnet Submission Checklist
+# Verity: Mainnet Submission Checklist
 
 Updated from a fresh read of the hackathon pages (Oct 15, 2026). Earlier version
 of this file was based on the builder's notes; the corrections below come from
@@ -21,9 +21,9 @@ the live pages. Three of them change the build, marked with (*).
 - One squad may enter many lanes but win at most one award per lane.
 - Extra: 3 months Chainstack Growth free; Prezenti $165K grants consideration.
 
-## Where Scout fits
+## Where Verity fits
 
-Scout's natural lanes are USDT with x402 (the A2A service payment settles a
+Verity's natural lanes are USDT with x402 (the A2A service payment settles a
 dollar stable over x402) and Build with buy (the app pays humans, an outside
 service it does not run, per completed task). LatAm is a stretch option only if
 bounties settle in a Ripio local stable. Decision: enter USDT with x402 as the
@@ -39,7 +39,7 @@ action. A tag added late is never credited retroactively. For x402 deals, the
 entry's PayTo wallet address is supplied instead, because markers are not yet
 supported there.
 
-Consequence: `ScoutEscrow.BUILDER_TAG` (now `celo_0107eaa60597`) stays as a
+Consequence: `VerityEscrow.BUILDER_TAG` (now `celo_0107eaa60597`) stays as a
 CeloScan-visible backup, but the real work is integrating the attribution SDK
 into the router backend and the frontend wallet client, and registering the
 PayTo wallet at entry. That integration is now on the build list ahead of the
@@ -49,7 +49,7 @@ Mainnet deploy.
 
 Every lane requires the agent wallet to be added to the entry plus an ERC-8004
 identity created from that wallet before the cutoff. So the Privy server wallet
-that acts as Scout router must have its 8004 identity registered (visible on
+that acts as Verity router must have its 8004 identity registered (visible on
 8004scan) before Nov 9, 09:00 GMT. This moved from nice-to-have to gating.
 
 ### (*) 3. Counterparties must be genuinely separate wallets
@@ -100,8 +100,8 @@ self-dealing.
       Bridge $5 to $10 of real USDC/USDT via an official route.
 - [x] Contracts deployed to Celo Mainnet (block 80216773), verifier and owner
       set to the Privy agent wallet `0xf6C95fE38eFbcBdf2Faffa4A21b256033CA84cD5`:
-      `ScoutEscrow` `0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6` (tag `celo_0107eaa60597`),
-      `ScoutReputation` `0x29bb83558cd52dc1001dcf76706dccb42f92752f`.
+      `VerityEscrow` `0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6` (tag `celo_0107eaa60597`),
+      `VerityReputation` `0x29bb83558cd52dc1001dcf76706dccb42f92752f`.
       Full record in `deployments/42220.json`.
 - [x] Source verification confirmed: both contracts `exact_match` on Sourcify
       (checked 2026-10-31 via `GET /v2/contract/42220/<address>` for both

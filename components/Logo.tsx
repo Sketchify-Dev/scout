@@ -5,9 +5,9 @@ export type LogoVariant = 'icon' | 'mark';
 const MARK_SRC: Record<LogoVariant, string> = {
   // Padded tile for in-app display; the edge-to-edge favicon variant lives
   // in app/icon.svg (Next.js serves it as /icon) and is tab-size only.
-  icon: '/scout-icon.svg',
+  icon: '/verity-icon.svg',
   // Transparent background for dark surfaces: Privy modals, emails, footer.
-  mark: '/scout-mark.svg',
+  mark: '/verity-mark.svg',
 };
 
 interface LogoMarkProps {
@@ -18,7 +18,7 @@ interface LogoMarkProps {
 
 /**
  * The Iris: your artwork, served as static files. The component only picks
- * the variant and size; all geometry lives in public/scout-*.svg.
+ * the variant and size; all geometry lives in public/verity-*.svg.
  *
  * The new mark is three shapes (two cream arcs, one lime pupil), so unlike
  * the old 52KB path it stays crisp at any size. The padded tile gets rounded
@@ -30,7 +30,7 @@ export function LogoMark({ size = 40, variant = 'icon', className }: LogoMarkPro
   return (
     <Image
       src={MARK_SRC[variant]}
-      alt="Scout logo"
+      alt="Verity logo"
       width={size}
       height={size}
       className={`${framed ? 'rounded-[22%] shadow-[0_1px_2px_rgba(16,20,15,0.18)] ring-1 ring-linestrong' : ''}${className ? ` ${className}` : ''}`}
@@ -47,7 +47,7 @@ interface LogoLockupProps {
 }
 
 /**
- * Full lockup: the designer's own SVG (eye tile + SCOUT wordmark as vector
+ * Full lockup: the designer's own SVG (eye tile + VERITY wordmark as vector
  * paths, not HTML text). Use on light surfaces (header, login); the dark
  * variant is for dark surfaces (footer is light too, so it stays 'light').
  */
@@ -55,8 +55,8 @@ export function LogoLockup({ variant = 'light', height = 30, className }: LogoLo
   const width = Math.round((height * 1286) / 700);
   return (
     <Image
-      src={variant === 'light' ? '/scout-lockup-light-mono.svg' : '/scout-lockup-dark.svg'}
-      alt="Scout"
+      src={variant === 'light' ? '/verity-lockup-light-mono.svg' : '/verity-lockup-dark.svg'}
+      alt="Verity"
       width={width}
       height={height}
       className={className}

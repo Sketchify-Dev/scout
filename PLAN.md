@@ -1,20 +1,20 @@
-# Verified Scout - PLAN for Agents Open for Business (Celo, Nov 20 to Dec 7)
+# Verified Verity - PLAN for Agents Open for Business (Celo, Nov 20 to Dec 7)
 
 ## Decision locked
 
-Rebuild Scout, do not start fresh. Enter **Track 1 Stablecoin Corridors (Textile FX, $2,000)** as primary and **Track 4 Altana Smart Agentic Wallets ($1,000 + XP)** as co-primary, from one product. Add **Track 2 Agent Vault ($1,000)** only if time remains after Track 1 and 4 ship. Skip **Track 3 Self Agent ID** entirely.
+Rebuild Verity, do not start fresh. Enter **Track 1 Stablecoin Corridors (Textile FX, $2,000)** as primary and **Track 4 Altana Smart Agentic Wallets ($1,000 + XP)** as co-primary, from one product. Add **Track 2 Agent Vault ($1,000)** only if time remains after Track 1 and 4 ship. Skip **Track 3 Self Agent ID** entirely.
 
 ## Why this, and why not the others
 
-### Why rebuild Scout
+### Why rebuild Verity
 
-Scout already has what won last time and what this hackathon requires:
+Verity already has what won last time and what this hackathon requires:
 
 - x402 selling over HTTP (`GET /api/ask`, 402 then paid retry, settle before bounty).
-- `ScoutEscrow` live on Celo mainnet (`0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6`) with bounty, response hashes, consensus settle, force settle, and a `humanRegistry` seam.
+- `VerityEscrow` live on Celo mainnet (`0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6`) with bounty, response hashes, consensus settle, force settle, and a `humanRegistry` seam.
 - ERC-8004 identity registered (agent #9971, `deployments/erc8004-42220.json`).
 - ERC-8021 attribution wired at the wallet client (`agents/router/signer.ts`, `withAttribution`), proven on chain.
-- Live demo at scout-black-gamma.vercel.app, demo video, honest trust model docs.
+- Live demo at verity-black-gamma.vercel.app, demo video, honest trust model docs.
 - Human payout flow for about $0.05, which is exactly the micro payout that only works on Celo.
 
 Starting fresh would throw away the escrow, identity, attribution proof, and demo, and force a rebuild of the hardest parts (x402 settlement, escrow, attribution) in 12 days.
@@ -22,14 +22,14 @@ Starting fresh would throw away the escrow, identity, attribution proof, and dem
 ### Why Track 1 (Textile) is primary
 
 - Biggest prize: $1,000 / $600 / $400.
-- Best fit: Scout already pays humans. The only change is paying them in local stablecoin (cNGN) via a Textile FX conversion instead of USDC. That is the track's core example (freelancer payouts, household bill pay in naira) with minimal new code.
+- Best fit: Verity already pays humans. The only change is paying them in local stablecoin (cNGN) via a Textile FX conversion instead of USDC. That is the track's core example (freelancer payouts, household bill pay in naira) with minimal new code.
 - The requirement is concrete and checkable: at least one tagged Textile conversion on mainnet in the product flow, plus a local stable payment reaching a recipient outside the team, plus ERC-8004 (already done).
 - The user is in Nigeria, cNGN is the listed corridor, and a friend counts as an outside recipient if their wallet is not funded by the team (see Independent users below).
 
 ### Why Track 4 (Altana) is co-primary
 
-- Scout's router wallet pays out of one wallet. Altana governs exactly that: a wallet the owner keeps custody of, with a session key that has a spend cap, contract allowlist, and expiry, enforced on chain and revocable in one tx, with every grant in the public Keystore.
-- The Altana integration is a wallet and permissions swap, not a product rewrite: fund an Altana wallet, grant the router a session key limited to `ScoutEscrow` with a daily cap, pay bounties from it.
+- Verity's router wallet pays out of one wallet. Altana governs exactly that: a wallet the owner keeps custody of, with a session key that has a spend cap, contract allowlist, and expiry, enforced on chain and revocable in one tx, with every grant in the public Keystore.
+- The Altana integration is a wallet and permissions swap, not a product rewrite: fund an Altana wallet, grant the router a session key limited to `VerityEscrow` with a daily cap, pay bounties from it.
 - Judged 25/25/25/25 (execution, value prop, traction, named user), same shape as Track 1, so one demo serves both.
 - Altana XP is on chain verified and counts for the Prezenti Frontier grant record (applications close Dec 29). Review XP (5,000 each, up to 10 per team) is nearly free additional income, see Day 8.
 
@@ -42,11 +42,11 @@ Starting fresh would throw away the escrow, identity, attribution proof, and dem
 ### Why Track 2 (Agent Vault) is optional third
 
 - The mod also confirmed the Self Agent ID form field is no longer required for Agent Vault. The Agent Vault track needs: sign in or check out on one regular website through Agent Vault, one x402 payment via Celo facilitator, a spending limit in Agent Vault with the demo showing what happens at the limit, agent never sees card or password, ERC-8004, and a public X post tagging @selfxyz and @Celo.
-- Scout does not browse websites today, so this is new work (Playwright SDK or MCP integration). Only do it if Track 1 and 4 are live and tagged before Dec 1. A sign in flow alone satisfies the website requirement, no card checkout needed.
+- Verity does not browse websites today, so this is new work (Playwright SDK or MCP integration). Only do it if Track 1 and 4 are live and tagged before Dec 1. A sign in flow alone satisfies the website requirement, no card checkout needed.
 
 ## Product definition (one sentence)
 
-Scout lets an agent hire a verified human to look at something for five cents, and pays that human in naira (cNGN) on Celo from a capped Altana wallet, so a Nigerian micro earner gets paid in the money they actually spend.
+Verity lets an agent hire a verified human to look at something for five cents, and pays that human in naira (cNGN) on Celo from a capped Altana wallet, so a Nigerian micro earner gets paid in the money they actually spend.
 
 ## The named user
 
@@ -55,7 +55,7 @@ First named user: a friend in Nigeria who answers bounties from a phone and rece
 ## Architecture after rebuild
 
 ```
-Buyer agent --x402 USDC--> Scout router (/api/ask) --createBounty--> ScoutEscrow (mainnet)
+Buyer agent --x402 USDC--> Verity router (/api/ask) --createBounty--> VerityEscrow (mainnet)
                                                           |                 ^
                                                           |                 | answers
                                                           v                 |
@@ -71,10 +71,10 @@ Buyer agent --x402 USDC--> Scout router (/api/ask) --createBounty--> ScoutEscrow
                               Altana session key pays router txs under daily cap + allowlist
 ```
 
-New pieces on top of existing Scout:
+New pieces on top of existing Verity:
 
 1. **Textile payout leg** (`agents/router/textile.ts`): RFQ quote with wallet only (no API key, so the builder's tag is the only attribution on `transactions.swap.data`), execute swap, then transfer cNGN to the responder. wFIAT and cNGN use 18 decimals, USDt/USDC use 6. Handle decimals per token, never assume 6.
-2. **Altana wallet leg** (`agents/router/altana.ts`): router signs through an Altana session key. Allowlist is `ScoutEscrow` plus the cNGN/USDC token contracts the payout touches. Daily cap sized to real bounty volume (example: $2/day). Expiry set past Dec 7 so judging can replay. Demo button revokes the key and shows the next tx reverting.
+2. **Altana wallet leg** (`agents/router/altana.ts`): router signs through an Altana session key. Allowlist is `VerityEscrow` plus the cNGN/USDC token contracts the payout touches. Daily cap sized to real bounty volume (example: $2/day). Expiry set past Dec 7 so judging can replay. Demo button revokes the key and shows the next tx reverting.
 3. **buy input leg**: the decider's LLM quote goes through buy (Cencori or Agent402) from the tagged wallet, one paid call per bounty, tx hash published. This is the "paid calls count as real use" bonus in every track.
 4. **PROOF.md**: rebuilt from chain, lists every Textile conversion, every cNGN payout, every buy call, every x402 sale, with tx hashes and which payers are independent. This is what the winners published and what the leaderboard queries read.
 
@@ -85,7 +85,7 @@ Do these in this order. A missed gate means zero score in that track.
 1. **Enroll on Loops House first, get the new attribution tag, wire it before the first counted tx.** The old tag `celo_0107eaa60597` belongs to the previous hackathon. Do not send any mainnet tx expecting credit until the new tag is in `agents/router/signer.ts` and `BUILDER_TAG` env. Attribution can never be added retroactively.
 2. **Register the PayTo address** for x402 selling at enrollment. x402 payments carry no ERC-8021 tag, the PayTo registration is the credit.
 3. **ERC-8004**: existing identity #9971 is valid, but add the agent wallet to the new Loops entry. If the router wallet changes for Altana, register the new wallet's identity too.
-4. **Public GitHub repo** must resolve at judging. Keep `github.com/Sketchify-Dev/scout` public. New code must be committed from Nov 20 onward (hackathon rule: code written during the hackathon). The rebuild commits satisfy this, keep the old history, do not rewrite it.
+4. **Public GitHub repo** must resolve at judging. Keep `github.com/Sketchify-Dev/verity` public. New code must be committed from Nov 20 onward (hackathon rule: code written during the hackathon). The rebuild commits satisfy this, keep the old history, do not rewrite it.
 5. **Independent users**: buyer wallet and responder wallet must be outside the team and not first financed by the builder. Do not fund the friend's wallet from the router wallet. The friend funds their own gas or uses MiniPay. Document funding sources in the submission.
 6. **Per track requirements**:
    - Track 1: tagged Textile conversion in the product flow, cNGN payment to an outside recipient, ERC-8004, no arbitrage, no self trading, no maker.
@@ -117,13 +117,13 @@ Do these in this order. A missed gate means zero score in that track.
 
 - `npm install @altananetwork/sdk` (v1.2.0 verified on npm).
 - Create Altana wallet on Celo mainnet (chain 42220), fund with small USDC/USD t for fees and bounty float.
-- Grant session key: allowlist `ScoutEscrow` (plus token contracts for payout), daily cap about $2, expiry after Dec 7.
+- Grant session key: allowlist `VerityEscrow` (plus token contracts for payout), daily cap about $2, expiry after Dec 7.
 - Point the router signer at the session key. Confirm Keystore shows the grant (`explorer.altana.network`, KeyStore `0x83b30935f36d6ccf9B1ec3b5E47F2866b97cd27c`).
 - Build the revoke demo: button calls revoke, next bounty tx reverts, UI shows the revert. This is a track requirement, not a nice to have.
 
 ### Day 5: buy input leg
 
-- `npm install -g @celo/buy` (v0.8.8 verified). Run `buy --sandbox` first (Sepolia, 1 test USDC, no setup), then `buy setup --name scout` on mainnet and fund with a small amount.
+- `npm install -g @celo/buy` (v0.8.8 verified). Run `buy --sandbox` first (Sepolia, 1 test USDC, no setup), then `buy setup --name verity` on mainnet and fund with a small amount.
 - Route the decider quote through buy (Cencori inference or Agent402 chat). Log the tx hash per bounty into PROOF.md.
 - Sandbox spend does not count as mainnet real use. The scored calls are mainnet only.
 
@@ -221,7 +221,7 @@ Self Agent ID mainnet registration with an e-passport, `SelfAgentVerifier` check
 
 ## Deliverables
 
-- Updated Scout repo with Textile payout leg, Altana session key signer, buy input leg, PROOF.md, updated README.
+- Updated Verity repo with Textile payout leg, Altana session key signer, buy input leg, PROOF.md, updated README.
 - Live demo on Vercel with tagged mainnet activity.
 - Demo video (under 60 seconds: problem in 15 seconds, live demo, one line soundbite).
 - Loops submission for Tracks 1 and 4 (plus Track 2 if shipped), X post, Altana review.

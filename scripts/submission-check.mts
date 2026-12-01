@@ -18,11 +18,11 @@ function flagValue(name: string): string | null {
   return i >= 0 && i + 1 < argv.length ? argv[i + 1] : null;
 }
 
-const APP = (flagValue('--app') ?? process.env.APP_URL ?? 'https://scout-black-gamma.vercel.app').replace(/\/+$/, '');
+const APP = (flagValue('--app') ?? process.env.APP_URL ?? 'https://verity-black-gamma.vercel.app').replace(/\/+$/, '');
 const BUILDER_TAG = process.env.BUILDER_TAG ?? 'celo_b69952d23f53';
 const PAY_TO = (process.env.ROUTER_PAY_TO ?? '0xf6C95fE38eFbcBdf2Faffa4A21b256033CA84cD5').toLowerCase();
-const ESCROW = process.env.SCOUT_ESCROW_ADDRESS ?? '0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6';
-const REPUTATION = process.env.SCOUT_REPUTATION_ADDRESS ?? '0x29bb83558cd52dc1001dcf76706dccb42f92752f';
+const ESCROW = process.env.VERITY_ESCROW_ADDRESS ?? '0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6';
+const REPUTATION = process.env.VERITY_REPUTATION_ADDRESS ?? '0x29bb83558cd52dc1001dcf76706dccb42f92752f';
 
 interface Terms {
   network?: string;
@@ -64,7 +64,7 @@ if (regRes.status === 200) {
     registrations?: Array<{ agentId: number; agentRegistry: string }>;
   };
   const walletEntry = reg.services?.find((s) => s.name === 'wallet')?.endpoint ?? '';
-  check('registration names Scout', reg.name === 'Scout', String(reg.name));
+  check('registration names Verity', reg.name === 'Verity', String(reg.name));
   check('registration wallet matches PayTo', walletEntry.toLowerCase().endsWith(PAY_TO), walletEntry);
   check('registration lists the on-chain agent id', (reg.registrations?.length ?? 0) > 0,
     reg.registrations?.map((r) => `#${r.agentId}`).join(', ') ?? 'none');
@@ -95,10 +95,10 @@ if (detailRes.status !== 200) {
 }
 
 // 5. Sourcify: both contracts verified on Mainnet (judges read the source).
-for (const [label, address] of [['ScoutEscrow', ESCROW], ['ScoutReputation', REPUTATION]] as const) {
+for (const [label, address] of [['VerityEscrow', ESCROW], ['VerityReputation', REPUTATION]] as const) {
   const res = await fetch(
     `https://sourcify.dev/server/v2/contract/42220/${address}`,
-    { headers: { 'User-Agent': 'scout-submission-check/1.0' }, signal: AbortSignal.timeout(30000) },
+    { headers: { 'User-Agent': 'verity-submission-check/1.0' }, signal: AbortSignal.timeout(30000) },
   );
   check(`${label} source verified (Sourcify)`, res.status === 200, `HTTP ${res.status}`);
 }

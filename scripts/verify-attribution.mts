@@ -24,7 +24,7 @@ const txArg = flagValue('--tx');
 const bountyArg = flagValue('--bounty');
 
 const EXPECTED = process.env.BUILDER_TAG ?? 'celo_b69952d23f53';
-const ESCROW = (process.env.SCOUT_ESCROW_ADDRESS ?? '0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6') as `0x${string}`;
+const ESCROW = (process.env.VERITY_ESCROW_ADDRESS ?? '0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6') as `0x${string}`;
 const RPC = process.env.CELO_RPC_URL ?? 'https://forno.celo.org';
 
 const pub = createPublicClient({ chain: celo, transport: http(RPC) });
@@ -32,7 +32,7 @@ const pub = createPublicClient({ chain: celo, transport: http(RPC) });
 async function creationTx(bountyId: bigint): Promise<`0x${string}`> {
   const CHUNK = 4000n;
   const head = await pub.getBlockNumber();
-  const floor = process.env.SCOUT_ESCROW_DEPLOY_BLOCK ? BigInt(process.env.SCOUT_ESCROW_DEPLOY_BLOCK) : 0n;
+  const floor = process.env.VERITY_ESCROW_DEPLOY_BLOCK ? BigInt(process.env.VERITY_ESCROW_DEPLOY_BLOCK) : 0n;
   const abi = [
     {
       type: 'event', name: 'BountyCreated',

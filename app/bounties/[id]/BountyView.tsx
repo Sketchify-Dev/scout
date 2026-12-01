@@ -7,7 +7,7 @@ import { btn } from '@/lib/styles';
 import { Money } from '@/components/Currency';
 import { useNetwork } from '@/components/useNetwork';
 import { VerdictTheater, type TheaterVerdict } from '@/components/VerdictTheater';
-import { canForceSettle, phaseOf, shortAddr, timeLeft, type ChainStatus, type Phase } from '@/lib/scout';
+import { canForceSettle, phaseOf, shortAddr, timeLeft, type ChainStatus, type Phase } from '@/lib/verity';
 
 interface Detail {
   bountyId: string;

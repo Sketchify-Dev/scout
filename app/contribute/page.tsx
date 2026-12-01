@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { ContributeClient } from './ContributeClient';
 
-export const metadata = { title: 'Contribute · Scout' };
+export const metadata = { title: 'Contribute · Verity' };
 
 export default function ContributePage() {
   return (

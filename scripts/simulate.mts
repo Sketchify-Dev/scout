@@ -1,6 +1,6 @@
 /**
  * Full-loop rehearsal on a local anvil chain, run before anything touches
- * Mainnet. Deploys a mock USDC plus the real Scout contracts, then runs the
+ * Mainnet. Deploys a mock USDC plus the real Verity contracts, then runs the
  * exact transaction shapes the router sends: max approve, createBounty with
  * the attribution suffix, three human responses, verifier settle, and both
  * liveness backstops (forceSettle, refundExpired). Every balance and every
@@ -45,8 +45,8 @@ function artifact(path: string): Artifact {
 }
 
 const usdcArt = artifact('contracts/out/MockUSDC.sol/MockUSDC.json');
-const repArt = artifact('contracts/out/ScoutReputation.sol/ScoutReputation.json');
-const escArt = artifact('contracts/out/ScoutEscrow.sol/ScoutEscrow.json');
+const repArt = artifact('contracts/out/VerityReputation.sol/VerityReputation.json');
+const escArt = artifact('contracts/out/VerityEscrow.sol/VerityEscrow.json');
 
 let failures = 0;
 function check(label: string, actual: unknown, expected: unknown): void {
@@ -183,7 +183,7 @@ check('no money created or lost', (await usdcBalance(router)) + (await usdcBalan
 // --- Seed a fresh router account for the HTTP route test ---
 const routeRouter = accounts[5];
 await send(router, token, encodeFunctionData({ abi: usdcArt.abi, functionName: 'mint', args: [routeRouter, 1_000_000n] }));
-console.log(`\nroute-test env: SCOUT_ESCROW_ADDRESS=${escrow} USDC_ADDRESS=${token} ROUTER_PAY_TO=${routeRouter}`);
+console.log(`\nroute-test env: VERITY_ESCROW_ADDRESS=${escrow} USDC_ADDRESS=${token} ROUTER_PAY_TO=${routeRouter}`);
 console.log(`route-test humans: ${accounts[6]} ${accounts[7]} ${accounts[8]}`);
 
 console.log(`\n${failures === 0 ? 'ALL CHECKS PASSED' : `${failures} CHECK(S) FAILED`}`);

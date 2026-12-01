@@ -1,9 +1,9 @@
 'use client';
 
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
-import { formatReward, isDisplayCurrency, type DisplayCurrency } from '@/lib/scout';
+import { formatReward, isDisplayCurrency, type DisplayCurrency } from '@/lib/verity';
 
-const KEY = 'scout-currency';
+const KEY = 'verity-currency';
 
 interface CurrencyState {
   currency: DisplayCurrency;

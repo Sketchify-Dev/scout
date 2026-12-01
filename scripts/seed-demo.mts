@@ -27,7 +27,7 @@ process.loadEnvFile('.env');
 
 // In fork rehearsals the caller passes chain config inline, which must win
 // over .env (the real Mainnet addresses). Explicit vars always win.
-for (const name of ['CHAIN_ID', 'CELO_RPC_URL', 'SCOUT_ESCROW_ADDRESS', 'USDC_ADDRESS', 'ROUTER_PRIVATE_KEY', 'PRIVY_WALLET_ID']) {
+for (const name of ['CHAIN_ID', 'CELO_RPC_URL', 'VERITY_ESCROW_ADDRESS', 'USDC_ADDRESS', 'ROUTER_PRIVATE_KEY', 'PRIVY_WALLET_ID']) {
   const override = process.env[`SEED_${name}`];
   if (override !== undefined) process.env[name] = override;
 }
@@ -114,7 +114,7 @@ function need(name: string): string {
 
 const builderTag = process.env.BUILDER_TAG ?? 'celo_b69952d23f53';
 const usdc = need('USDC_ADDRESS') as `0x${string}`;
-const escrow = need('SCOUT_ESCROW_ADDRESS') as `0x${string}`;
+const escrow = need('VERITY_ESCROW_ADDRESS') as `0x${string}`;
 const ttlSeconds = Number(process.env.BOUNTY_TTL_SECONDS ?? '86400');
 const priceUsdc = process.env.BOUNTY_PRICE_USDC ?? '0.05';
 const rpcUrl = process.env.SIM_RPC_URL ?? need('CELO_RPC_URL');

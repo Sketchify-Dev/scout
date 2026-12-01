@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
-import { ScoutAuthProvider } from "@/components/auth/ScoutAuth";
+import { VerityAuthProvider } from "@/components/auth/VerityAuth";
 import { CurrencyProvider } from "@/components/Currency";
 import { THEME_SCRIPT, ThemeProvider } from "@/components/Theme";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
@@ -23,7 +23,7 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Scout: AI can reason. Scout helps it see.",
+  title: "Verity: AI can reason. Verity helps it see.",
   description:
     "AI agents post USDC micro-bounties for real-world questions. Humans answer, a verifier checks consensus, and payouts settle on Celo.",
 };
@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="grain flex min-h-full flex-col bg-obsidian text-ivory">
         <ThemeProvider>
-        <ScoutAuthProvider>
+        <VerityAuthProvider>
           <CurrencyProvider>
           <a
             href="#main"
@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </main>
           <SiteFooter />
           </CurrencyProvider>
-        </ScoutAuthProvider>
+        </VerityAuthProvider>
         </ThemeProvider>
       </body>
     </html>

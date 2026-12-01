@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 
-const KEY = 'scout-theme';
+const KEY = 'verity-theme';
 
 export type Theme = 'light' | 'dark';
 

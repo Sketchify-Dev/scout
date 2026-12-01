@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { PHASE_META, addrUrl, shortAddr, txUrl, type NetworkInfo, type Phase } from '@/lib/scout';
+import { PHASE_META, addrUrl, shortAddr, txUrl, type NetworkInfo, type Phase } from '@/lib/verity';
 import { btn, field } from '@/lib/styles';
 
 // Re-exported for client components. Server components must import from @/lib/styles.

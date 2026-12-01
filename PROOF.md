@@ -1,6 +1,6 @@
-# Verified Scout: PROOF of live mainnet activity
+# Verified Verity: PROOF of live mainnet activity
 
-Product: Scout router, an agent that buys verified human answers over x402
+Product: Verity router, an agent that buys verified human answers over x402
 and pays out over Stablecoin Corridors (Textile FX USDC to cNGN).
 
 Tracks:
@@ -12,8 +12,8 @@ Chain: Celo Mainnet (42220) only for scored activity.
 
 ## Canonical addresses (Celo Mainnet)
 
-- ScoutEscrow: 0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6
-- ScoutReputation: 0x29bb83558cd52dc1001dcf76706dccb42f92752f
+- VerityEscrow: 0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6
+- VerityReputation: 0x29bb83558cd52dc1001dcf76706dccb42f92752f
 - Router / Privy server wallet (PayTo): 0xf6C95fE38eFbcBdf2Faffa4A21b256033CA84cD5
 - ERC-8004 agent id: 9971
 - ERC-8004 registry: 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432
@@ -21,7 +21,7 @@ Chain: Celo Mainnet (42220) only for scored activity.
 - USDC (6 decimals): 0xcebA9300f2b948710d2653dD7B07f33A8B32118C
 - USDT (6 decimals): 0x48065fbBE25f71C9282ddf5e1cD6D6A887483D5e
 - cNGN (6 decimals): 0xF6829D7393dAe24509eb1E52eE8e572e2E271a4f
-- Deployed app: https://scout-black-gamma.vercel.app
+- Deployed app: https://verity-black-gamma.vercel.app
 
 ## Day 6 rehearsal loop, bounty 15 (COMPLETE on mainnet, 2026-11-30)
 
@@ -122,7 +122,7 @@ repeats the same six steps to faucet- or friend-funded wallets.
 
 ## How to verify everything above
 
-1. Look up bounty 15 on ScoutEscrow
+1. Look up bounty 15 on VerityEscrow
    (0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6): status Settled,
    2 responses received, requester = router.
 2. Check each tx hash in the table on a Celo block explorer.

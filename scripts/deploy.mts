@@ -1,5 +1,5 @@
 /**
- * Deploy ScoutReputation + ScoutEscrow from the Privy agent wallet.
+ * Deploy VerityReputation + VerityEscrow from the Privy agent wallet.
  *
  * Privy server wallets never expose a raw private key, so this signs through
  * Privy's viem account instead of `forge script`. Deploy transactions carry
@@ -54,7 +54,7 @@ const humanRegistry = (process.env.HUMAN_REGISTRY ?? zeroAddress) as Address;
 
 const outFile = `deployments/${chain.id}.json`;
 if (existsSync(outFile) && !force) {
-  console.error(`${outFile} already exists. Scout is already deployed on this chain. Pass --force to deploy again.`);
+  console.error(`${outFile} already exists. Verity is already deployed on this chain. Pass --force to deploy again.`);
   process.exit(1);
 }
 
@@ -62,8 +62,8 @@ function artifact(path: string): { abi: Abi; bytecode: Hex } {
   const json = JSON.parse(readFileSync(path, 'utf8')) as { abi: Abi; bytecode: { object: Hex } };
   return { abi: json.abi, bytecode: json.bytecode.object };
 }
-const repArt = artifact('contracts/out/ScoutReputation.sol/ScoutReputation.json');
-const escArt = artifact('contracts/out/ScoutEscrow.sol/ScoutEscrow.json');
+const repArt = artifact('contracts/out/VerityReputation.sol/VerityReputation.json');
+const escArt = artifact('contracts/out/VerityEscrow.sol/VerityEscrow.json');
 
 const privy = new PrivyClient({ appId: need('PRIVY_APP_ID'), appSecret: need('PRIVY_APP_SECRET') });
 const account = createViemAccount(privy, { walletId, address: walletAddress });
@@ -93,8 +93,8 @@ async function deploy(label: string, art: { abi: Abi; bytecode: Hex }, args: unk
   return { address: receipt.contractAddress, txHash: hash, block: receipt.blockNumber };
 }
 
-const reputation = await deploy('ScoutReputation', repArt, [owner]);
-const escrow = await deploy('ScoutEscrow', escArt, [owner, verifier, humanRegistry, reputation.address]);
+const reputation = await deploy('VerityReputation', repArt, [owner]);
+const escrow = await deploy('VerityEscrow', escArt, [owner, verifier, humanRegistry, reputation.address]);
 
 let setWriterTx: Hex | null = null;
 if (owner.toLowerCase() === walletAddress.toLowerCase()) {
@@ -108,7 +108,7 @@ if (owner.toLowerCase() === walletAddress.toLowerCase()) {
   if (receipt.status !== 'success') throw new Error(`setWriter failed: ${setWriterTx}`);
   console.log(`\nsetWriter tx  ${explorer}/tx/${setWriterTx}`);
 } else {
-  console.log(`\nOWNER is not the deployer. Owner must call ScoutReputation.setWriter(${escrow.address}, true) before the first settle.`);
+  console.log(`\nOWNER is not the deployer. Owner must call VerityReputation.setWriter(${escrow.address}, true) before the first settle.`);
 }
 
 const after = await pub.getBalance({ address: walletAddress });
@@ -125,8 +125,8 @@ writeFileSync(
       owner,
       verifier,
       humanRegistry,
-      ScoutReputation: { address: reputation.address, txHash: reputation.txHash, block: reputation.block.toString() },
-      ScoutEscrow: { address: escrow.address, txHash: escrow.txHash, block: escrow.block.toString() },
+      VerityReputation: { address: reputation.address, txHash: reputation.txHash, block: reputation.block.toString() },
+      VerityEscrow: { address: escrow.address, txHash: escrow.txHash, block: escrow.block.toString() },
       setWriterTx,
       deployedAt: new Date().toISOString(),
     },
@@ -135,4 +135,4 @@ writeFileSync(
   ),
 );
 console.log(`\nwrote ${outFile}`);
-console.log(`\n.env lines:\nSCOUT_ESCROW_ADDRESS=${escrow.address}\nSCOUT_ESCROW_DEPLOY_BLOCK=${escrow.block}`);
+console.log(`\n.env lines:\nVERITY_ESCROW_ADDRESS=${escrow.address}\nVERITY_ESCROW_DEPLOY_BLOCK=${escrow.block}`);

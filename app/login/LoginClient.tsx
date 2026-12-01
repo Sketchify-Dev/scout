@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useLoginWithEmail, useLoginWithOAuth, useLoginWithSms } from '@privy-io/react-auth';
-import { useScoutAuth } from '@/components/auth/ScoutAuth';
+import { useVerityAuth } from '@/components/auth/VerityAuth';
 import { LogoLockup } from '@/components/Logo';
 import { useTheme } from '@/components/Theme';
 import { Notice, btn, field } from '@/components/ui';
@@ -327,7 +327,7 @@ function LoginPanel({ next }: { next: string }) {
       )}
 
       <p className="text-xs leading-relaxed text-faint">
-        Signing in creates a wallet for you on Celo. You never see a seed phrase, and Scout never holds
+        Signing in creates a wallet for you on Celo. You never see a seed phrase, and Verity never holds
         your keys. <Link href={next} className="underline underline-offset-2 hover:text-ivory">Skip for now</Link>
       </p>
     </div>
@@ -335,7 +335,7 @@ function LoginPanel({ next }: { next: string }) {
 }
 
 export function LoginClient() {
-  const auth = useScoutAuth();
+  const auth = useVerityAuth();
   const router = useRouter();
   const params = useSearchParams();
   const next = safeNext(params.get('next'));
@@ -391,7 +391,7 @@ export function LoginClient() {
       </div>
 
       <div className="rounded-3xl border border-line bg-surface p-6 sm:p-8">
-        <h2 className="mb-6 text-xl font-semibold text-ivory">Sign in to Scout</h2>
+        <h2 className="mb-6 text-xl font-semibold text-ivory">Sign in to Verity</h2>
         {!auth.enabled ? (
           <Notice tone="amber" title="Sign-in is not configured">
             Set NEXT_PUBLIC_PRIVY_APP_ID for this deployment to enable email, phone, and Google sign-in.

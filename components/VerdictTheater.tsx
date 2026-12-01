@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useReducedMotion, useTransform } from 'framer-motion';
 import { ChainRef, Eyebrow, btn } from '@/components/ui';
 import { Money } from '@/components/Currency';
-import { shortAddr, type NetworkInfo } from '@/lib/scout';
+import { shortAddr, type NetworkInfo } from '@/lib/verity';
 
 export interface TheaterAnswer {
   responseIndex: number;
@@ -78,7 +78,7 @@ interface TheaterProps {
 }
 
 /**
- * The signature Scout moment: independent answers arrive, get compared, and
+ * The signature Verity moment: independent answers arrive, get compared, and
  * the verdict lands (agreers paid, outliers not). Every value shown comes
  * from the chain or a live settle response; nothing here is invented.
  * Consensus is presented as evidence, never as proof.

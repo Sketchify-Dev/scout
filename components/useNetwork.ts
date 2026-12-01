@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { NetworkInfo } from '@/lib/scout';
+import type { NetworkInfo } from '@/lib/verity';
 
 let cached: Promise<NetworkInfo | null> | null = null;
 

@@ -3,8 +3,8 @@ import { publicClientFor } from './clients';
 import type { RouterConfig } from './config';
 import type { RouterSigner } from './signer';
 
-// Minimal surface of ScoutEscrow needed by the router. Field order in
-// `bounties` must match the struct in contracts/src/ScoutEscrow.sol.
+// Minimal surface of VerityEscrow needed by the router. Field order in
+// `bounties` must match the struct in contracts/src/VerityEscrow.sol.
 const escrowAbi = [
   {
     type: 'function',
@@ -106,7 +106,7 @@ export async function createBounty(opts: {
 
   // createBounty pulls the payout with transferFrom, so the escrow needs an
   // allowance from the router first. A one-time max approval is safe here:
-  // ScoutEscrow only ever pulls from msg.sender, so the allowance can only be
+  // VerityEscrow only ever pulls from msg.sender, so the allowance can only be
   // spent by the router calling createBounty itself.
   const total = opts.rewardPerResponse * BigInt(opts.responsesRequired);
   const allowance = await client.readContract({
@@ -361,7 +361,7 @@ export async function getBountyStatus(
     client.readContract({ address: cfg.escrow, abi: escrowAbi, functionName: 'responseCount', args: [bountyId] }),
   ]);
   // Positional destructure: the ABI infers a mixed tuple, so named access
-  // does not typecheck. Order matches ScoutEscrow.Bounty field order.
+  // does not typecheck. Order matches VerityEscrow.Bounty field order.
   const [requester, token, rewardPerResponse, deadline, responsesRequired, responsesReceived, status] =
     raw as unknown as [Address, Address, bigint, bigint, number, number, number];
   return {

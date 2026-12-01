@@ -6,7 +6,7 @@
 export type ChainStatus = 'None' | 'Open' | 'Settled' | 'Refunded';
 
 /**
- * Mirrors `ScoutEscrow.SETTLEMENT_GRACE`. Past a bounty's deadline no further
+ * Mirrors `VerityEscrow.SETTLEMENT_GRACE`. Past a bounty's deadline no further
  * answers can land, so an unsettled bounty with too few answers to reach
  * consensus is stranded. After this window anyone may force-settle it.
  */

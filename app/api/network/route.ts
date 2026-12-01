@@ -1,5 +1,5 @@
 import { getConfig } from '@/agents/router/config';
-import type { NetworkInfo } from '@/lib/scout';
+import type { NetworkInfo } from '@/lib/verity';
 
 /**
  * GET /api/network - which chain this deployment reads and writes.

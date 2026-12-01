@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.26;
 
-import {IERC20, IERC3009, IHumanRegistry, IScoutReputation, Authorization} from "./Interfaces.sol";
+import {IERC20, IERC3009, IHumanRegistry, IVerityReputation, Authorization} from "./Interfaces.sol";
 
-/// @title ScoutEscrow
+/// @title VerityEscrow
 /// @notice Holds a stablecoin bounty while verified humans answer a question an AI
 ///         agent cannot answer on its own, then pays the responders who agreed.
 ///
@@ -26,7 +26,7 @@ import {IERC20, IERC3009, IHumanRegistry, IScoutReputation, Authorization} from 
 ///
 ///      Dependency-free by choice: no imports beyond our own interfaces, so a judge
 ///      can read it end to end and it compiles without fetching anything.
-contract ScoutEscrow {
+contract VerityEscrow {
     // --- Types ---
 
     enum Status {
@@ -77,7 +77,7 @@ contract ScoutEscrow {
     address public owner;
     address public verifier;
     IHumanRegistry public humanRegistry;
-    IScoutReputation public reputation;
+    IVerityReputation public reputation;
 
     uint256 public nextBountyId = 1;
 
@@ -125,7 +125,7 @@ contract ScoutEscrow {
     event HumanRegistryUpdated(address indexed registry);
     event ReputationUpdated(address indexed reputation);
     event OwnerUpdated(address indexed newOwner);
-    event ScoutAttribution(string tag, address indexed contractAddress);
+    event VerityAttribution(string tag, address indexed contractAddress);
 
     // --- Errors ---
 
@@ -153,12 +153,12 @@ contract ScoutEscrow {
         owner = owner_;
         verifier = verifier_;
         humanRegistry = IHumanRegistry(humanRegistry_); // may be zero to disable the gate
-        reputation = IScoutReputation(reputation_); // may be zero to disable recording
+        reputation = IVerityReputation(reputation_); // may be zero to disable recording
         emit OwnerUpdated(owner_);
         emit VerifierUpdated(verifier_);
         emit HumanRegistryUpdated(humanRegistry_);
         emit ReputationUpdated(reputation_);
-        emit ScoutAttribution(BUILDER_TAG, address(this));
+        emit VerityAttribution(BUILDER_TAG, address(this));
     }
 
     modifier onlyOwner() {
@@ -362,7 +362,7 @@ contract ScoutEscrow {
     /// @dev Zero address disables reputation recording. Also the escape hatch if a bad
     ///      reputation contract ever reverts and blocks settlement.
     function setReputation(address reputation_) external onlyOwner {
-        reputation = IScoutReputation(reputation_);
+        reputation = IVerityReputation(reputation_);
         emit ReputationUpdated(reputation_);
     }
 
@@ -471,7 +471,7 @@ contract ScoutEscrow {
         }
 
         // Agreement earns score, disagreement loses it. Nothing is slashed.
-        IScoutReputation rep = reputation;
+        IVerityReputation rep = reputation;
         if (address(rep) != address(0)) {
             for (uint256 i = 0; i < received; ++i) {
                 rep.record(responses[i].responder, ((consensusMask >> i) & 1) == 1);

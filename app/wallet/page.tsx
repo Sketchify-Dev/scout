@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import { WalletClient } from './WalletClient';
 
-export const metadata = { title: 'Wallet · Scout' };
+export const metadata = { title: 'Wallet · Verity' };
 
 export default function WalletPage() {
   return (

@@ -9,9 +9,9 @@ import { processAskPayment } from '@/agents/router/x402';
 /**
  * GET /api/ask?q=<question>
  *
- * The Scout Router endpoint. Without payment it answers 402 with the x402
+ * The Verity Router endpoint. Without payment it answers 402 with the x402
  * payment requirements. With a verified payment it settles first, then posts
- * the bounty to ScoutEscrow, and returns the bounty id and escrow tx hash.
+ * the bounty to VerityEscrow, and returns the bounty id and escrow tx hash.
  *
  * Settle-before-bounty ordering matters: the router must actually hold the
  * requester's funds before it escrows them. A settlement failure therefore

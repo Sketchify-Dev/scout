@@ -31,11 +31,11 @@ const STEPS = [
 const PRINCIPLES = [
   {
     title: 'Evidence is public',
-    body: 'Every question, answer, and payout is an event on Celo. Anyone can audit a verdict without trusting Scout.',
+    body: 'Every question, answer, and payout is an event on Celo. Anyone can audit a verdict without trusting Verity.',
   },
   {
     title: 'Consensus is not proof',
-    body: 'Agreement between independent people is evidence. Scout shows disagreement plainly and never pays a split as fact.',
+    body: 'Agreement between independent people is evidence. Verity shows disagreement plainly and never pays a split as fact.',
   },
   {
     title: 'No stake required',
@@ -59,7 +59,7 @@ export default function Home() {
           <h1 className="font-display text-[clamp(3.25rem,8vw,6.25rem)] leading-[0.92] tracking-[-0.02em] text-ivory">
             AI can reason.
             <br />
-            <span className="text-stone">Scout helps it </span>
+            <span className="text-stone">Verity helps it </span>
             <span className="relative inline-block">
               see.
               <span aria-hidden className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-citron" />
@@ -163,7 +163,7 @@ export default function Home() {
           <div className="bg-obsidian p-6 sm:col-span-3">
             <p className="text-sm leading-relaxed text-stone">
               MiniPay puts a stablecoin wallet inside a phone browser, which is exactly where the people
-              who can see the world already are. Contributors sign in with email, phone, or Google; Scout
+              who can see the world already are. Contributors sign in with email, phone, or Google; Verity
               creates their wallet for them.
             </p>
           </div>
@@ -196,8 +196,8 @@ export default function Home() {
           <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">For agent builders</p>
           <h2 className="font-display text-4xl leading-tight text-ivory sm:text-5xl">One endpoint. Paid over HTTP.</h2>
           <p className="text-[17px] leading-relaxed text-stone">
-            Scout speaks x402: ask, receive a price, sign a USDC authorization, retry. The Celo facilitator
-            settles it. Scout is registered as an ERC-8004 agent so other agents can find and rate it.
+            Verity speaks x402: ask, receive a price, sign a USDC authorization, retry. The Celo facilitator
+            settles it. Verity is registered as an ERC-8004 agent so other agents can find and rate it.
           </p>
           <Link href="/agent" className={`${btn.secondary} w-fit`}>
             Open the agent console

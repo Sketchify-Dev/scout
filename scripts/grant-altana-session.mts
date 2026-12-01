@@ -1,5 +1,5 @@
 /**
- * Grant a capped Altana session for the Scout router wallet.
+ * Grant a capped Altana session for the Verity router wallet.
  *
  * Usage:
  *   ALTANA_ADMIN_PRIVATE_KEY=0x... ALTANA_SESSION_KEY=0x... \

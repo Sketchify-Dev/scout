@@ -18,7 +18,7 @@ import { concat, encodeFunctionData, type Hex } from 'viem';
 import { celo } from 'viem/chains';
 
 const APP_ID = process.env.NEXT_PUBLIC_PRIVY_APP_ID ?? '';
-const ESCROW = (process.env.NEXT_PUBLIC_SCOUT_ESCROW ?? '') as `0x${string}`;
+const ESCROW = (process.env.NEXT_PUBLIC_VERITY_ESCROW ?? '') as `0x${string}`;
 const BUILDER_TAG = process.env.NEXT_PUBLIC_BUILDER_TAG ?? 'celo_b69952d23f53';
 /** Settlement asset for person-to-person sends (Mainnet USDC). Same value as the API's table default. */
 const USDC = (process.env.NEXT_PUBLIC_USDC ?? '0xcebA9300f2b948710d2653dD7B07f33A8B32118C') as `0x${string}`;
@@ -63,7 +63,7 @@ const TRANSFER_ABI = [
   },
 ] as const;
 
-export interface ScoutAuth {
+export interface VerityAuth {
   /** False when no Privy app id is configured; every page must still render. */
   enabled: boolean;
   ready: boolean;
@@ -77,14 +77,14 @@ export interface ScoutAuth {
   claimRewards: (token: `0x${string}`) => Promise<{ hash: string }>;
   /**
    * Opens the Privy export modal, where the person copies their private key
-   * or seed phrase into another wallet (MiniPay, MetaMask). Scout never sees
+   * or seed phrase into another wallet (MiniPay, MetaMask). Verity never sees
    * the key: it loads in a Privy-hosted iframe on a separate domain.
    */
   exportWallet: () => Promise<void>;
   /**
    * Wallet recovery password (Privy-hosted): protects the encrypted key
    * backup so a stolen login alone cannot restore the wallet elsewhere.
-   * Runs in a Privy modal; Scout never sees the password.
+   * Runs in a Privy modal; Verity never sees the password.
    */
   setWalletPassword: () => Promise<void>;
   /** MFA methods enrolled on this account (sms, totp, passkey). */
@@ -93,13 +93,13 @@ export interface ScoutAuth {
   enrollMfa: () => void;
   /**
    * Send USDC from the person's own wallet to any address. Self-custody: the
-   * embedded wallet signs, Scout only relays. Carries the builder tag like
+   * embedded wallet signs, Verity only relays. Carries the builder tag like
    * every other transaction.
    */
   sendUsdc: (to: `0x${string}`, amountBaseUnits: bigint) => Promise<{ hash: string }>;
 }
 
-const DISABLED: ScoutAuth = {
+const DISABLED: VerityAuth = {
   enabled: false,
   ready: true,
   authenticated: false,
@@ -127,7 +127,7 @@ const DISABLED: ScoutAuth = {
   },
 };
 
-const Ctx = createContext<ScoutAuth>(DISABLED);
+const Ctx = createContext<VerityAuth>(DISABLED);
 
 function Bridge({ children }: { children: React.ReactNode }) {
   const { ready, authenticated, user } = usePrivy();
@@ -175,7 +175,7 @@ function Bridge({ children }: { children: React.ReactNode }) {
   const submitAnswer = useCallback(
     async (bountyId: string, answer: string) => {
       if (!address) throw new Error('Sign in first.');
-      if (!ESCROW) throw new Error('Escrow address is not configured (NEXT_PUBLIC_SCOUT_ESCROW).');
+      if (!ESCROW) throw new Error('Escrow address is not configured (NEXT_PUBLIC_VERITY_ESCROW).');
       const call = encodeFunctionData({
         abi: SUBMIT_ABI,
         functionName: 'submitResponse',
@@ -195,7 +195,7 @@ function Bridge({ children }: { children: React.ReactNode }) {
   const claimRewards = useCallback(
     async (token: `0x${string}`) => {
       if (!address) throw new Error('Sign in first.');
-      if (!ESCROW) throw new Error('Escrow address is not configured (NEXT_PUBLIC_SCOUT_ESCROW).');
+      if (!ESCROW) throw new Error('Escrow address is not configured (NEXT_PUBLIC_VERITY_ESCROW).');
       const call = encodeFunctionData({
         abi: CLAIM_ABI,
         functionName: 'claim',
@@ -233,7 +233,7 @@ function Bridge({ children }: { children: React.ReactNode }) {
     [address, sendTransaction],
   );
 
-  const value = useMemo<ScoutAuth>(
+  const value = useMemo<VerityAuth>(
     () => ({
       enabled: true,
       ready,
@@ -254,7 +254,7 @@ function Bridge({ children }: { children: React.ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
-export function ScoutAuthProvider({ children }: { children: React.ReactNode }) {
+export function VerityAuthProvider({ children }: { children: React.ReactNode }) {
   if (!APP_ID) return <Ctx.Provider value={DISABLED}>{children}</Ctx.Provider>;
   return (
     <PrivyProvider
@@ -264,8 +264,8 @@ export function ScoutAuthProvider({ children }: { children: React.ReactNode }) {
         appearance: {
           theme: 'light',
           accentColor: '#06302A',
-          logo: '/scout-icon.svg',
-          landingHeader: 'Sign in to Scout',
+          logo: '/verity-icon.svg',
+          landingHeader: 'Sign in to Verity',
           loginMessage: 'Get paid for what you can see.',
           showWalletLoginFirst: false,
         },
@@ -279,6 +279,6 @@ export function ScoutAuthProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function useScoutAuth(): ScoutAuth {
+export function useVerityAuth(): VerityAuth {
   return useContext(Ctx);
 }

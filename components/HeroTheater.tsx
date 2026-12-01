@@ -24,7 +24,7 @@ const ANSWERS: DemoAnswer[] = [
 const STAGE_LABEL = ['1 · question', '2 · answers', '3 · comparing', '4 · verdict', '5 · payout'];
 
 /**
- * Hero animation: the Scout loop in miniature. An agent question arrives,
+ * Hero animation: the Verity loop in miniature. An agent question arrives,
  * three demo answers land at human pace, the two that agree group together,
  * the verdict lands, and a restrained payout receipt closes the loop before
  * it resets. Demo fixtures only, kept separate from live data. Reduced
@@ -78,10 +78,10 @@ export function HeroTheater() {
       <span className="absolute -top-3 left-5 z-10 rounded-full border border-linestrong bg-obsidian px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-faint">
         Demo · sample data
       </span>
-      <section aria-label="How Scout works" className="overflow-hidden rounded-3xl border border-line bg-surface">
+      <section aria-label="How Verity works" className="overflow-hidden rounded-3xl border border-line bg-surface">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <Eyebrow>How Scout works</Eyebrow>
+            <Eyebrow>How Verity works</Eyebrow>
             <span className="font-mono text-[11px] text-faint">{STAGE_LABEL[Math.min(phase, 4)]}</span>
           </div>
           {!reduce && (

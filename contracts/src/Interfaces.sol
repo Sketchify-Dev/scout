@@ -29,7 +29,7 @@ struct Authorization {
 ///      party from front-running a signed authorization into a different destination.
 ///
 ///      UNVERIFIED: whether the USDC deployment on Celo actually implements this.
-///      Confirm before the demo depends on it. ScoutEscrow.createBounty is the
+///      Confirm before the demo depends on it. VerityEscrow.createBounty is the
 ///      approve + transferFrom fallback that works with any plain ERC-20.
 interface IERC3009 {
     function receiveWithAuthorization(
@@ -56,7 +56,7 @@ interface IHumanRegistry {
 
 /// @notice Accuracy ledger for responders. Agreement earns score, disagreement loses
 ///         it. No stake, so nothing is ever slashed.
-interface IScoutReputation {
+interface IVerityReputation {
     function record(address responder, bool inConsensus) external;
     function score(address responder) external view returns (int64);
 }

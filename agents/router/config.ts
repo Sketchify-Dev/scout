@@ -39,7 +39,7 @@ export interface RouterConfig {
   privyAppSecret: string | null;
   privyWalletId: string | null;
   privyWalletAddress: Address | null;
-  /** First block to scan for Scout events. Defaults to earliest when unset. */
+  /** First block to scan for Verity events. Defaults to earliest when unset. */
   escrowDeployBlock: bigint | undefined;
   textileEnabled: boolean;
   textileMinBatch: bigint;
@@ -111,7 +111,7 @@ export function getConfig(): RouterConfig {
     chainId,
     rpcUrl: required('CELO_RPC_URL'),
     usdc,
-    escrow: isAddress(required('SCOUT_ESCROW_ADDRESS'), 'SCOUT_ESCROW_ADDRESS'),
+    escrow: isAddress(required('VERITY_ESCROW_ADDRESS'), 'VERITY_ESCROW_ADDRESS'),
     payTo: isAddress(required('ROUTER_PAY_TO'), 'ROUTER_PAY_TO'),
     usdcDecimals: Number(process.env.USDC_DECIMALS ?? '6'),
     builderTag,
@@ -131,8 +131,8 @@ export function getConfig(): RouterConfig {
     privyAppSecret: process.env.PRIVY_APP_SECRET ?? null,
     privyWalletId: process.env.PRIVY_WALLET_ID ?? null,
     privyWalletAddress: privyWalletAddress ? isAddress(privyWalletAddress, 'PRIVY_WALLET_ADDRESS') : null,
-    escrowDeployBlock: process.env.SCOUT_ESCROW_DEPLOY_BLOCK
-      ? BigInt(process.env.SCOUT_ESCROW_DEPLOY_BLOCK)
+    escrowDeployBlock: process.env.VERITY_ESCROW_DEPLOY_BLOCK
+      ? BigInt(process.env.VERITY_ESCROW_DEPLOY_BLOCK)
       : undefined,
     textileEnabled: process.env.TEXTILE_ENABLED === 'true',
     textileMinBatch: process.env.TEXTILE_MIN_BATCH

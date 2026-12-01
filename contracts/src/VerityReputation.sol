@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.26;
 
-/// @title ScoutReputation
+/// @title VerityReputation
 /// @notice Tracks how often each human responder agreed with consensus.
-/// @dev This is the accuracy mechanism for Scout, and it exists because the obvious
+/// @dev This is the accuracy mechanism for Verity, and it exists because the obvious
 ///      alternative is wrong for this market. Stake-and-slash would require a worker
 ///      earning $0.05 per task to lock up capital, which inverts the economics and
 ///      excludes exactly the people the product is for. Withholding payment from an
@@ -12,7 +12,7 @@ pragma solidity ^0.8.26;
 ///
 ///      Shape intentionally mirrors ERC-8004's reputation registry so it can be
 ///      migrated to the standard rather than replaced.
-contract ScoutReputation {
+contract VerityReputation {
     // --- Storage ---
 
     address public owner;

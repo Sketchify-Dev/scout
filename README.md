@@ -1,4 +1,4 @@
-# Verified Scout
+# Verified Verity
 
 > An agent that buys verified human answers over x402 and pays out in local stablecoin over Textile FX, from a spend-capped Altana session wallet.
 
@@ -6,7 +6,7 @@ Built for Celo's **Agents Open for Business** hackathon (Nov 20 to Dec 7, 2026).
 **Track 1 Stablecoin Corridors / Textile FX** (primary) + **Track 4 Altana Smart Agentic Wallets** (co-primary), one product.
 
 Demo video: https://youtu.be/4FwuoBoeFvQ
-Live app: https://scout-black-gamma.vercel.app
+Live app: https://verity-black-gamma.vercel.app
 Proof of live activity: [PROOF.md](./PROOF.md)
 
 ## Why this wins both tracks
@@ -18,7 +18,7 @@ Proof of live activity: [PROOF.md](./PROOF.md)
 ## How it works
 
 1. **An agent asks.** `GET /api/ask?q=...` replies 402 with the USDC price; the agent pays over x402 and retries. The paid call creates the bounty. No account, no wallet UI.
-2. **The reward is locked.** The full payout sits in `ScoutEscrow` on Celo before anyone works, so contributors can see the money is real.
+2. **The reward is locked.** The full payout sits in `VerityEscrow` on Celo before anyone works, so contributors can see the money is real.
 3. **People answer.** Contributors answer independently from a phone. Every answer hash is recorded on-chain.
 4. **Agreement gets paid.** The decider judges consensus; `settleBounty` pays matching answers in USDC and refunds the rest to the requester.
 5. **Humans get local stablecoin.** Once $1.00 of USDC has settled (Textile's firm-quote floor, probed live), the router runs the two-hop Textile conversion and transfers cNGN pro-rata to the paid responders.
@@ -28,10 +28,10 @@ Proof of live activity: [PROOF.md](./PROOF.md)
 You need: a Celo mainnet wallet with a little CELO (gas) and $0.05+ USDC for a paid ask, or a faucet-funded wallet for read-only checks.
 
 ```bash
-git clone https://github.com/Sketchify-Dev/scout.git
-cd scout
+git clone https://github.com/Sketchify-Dev/verity.git
+cd verity
 cp .env.example .env
-# fill CHAIN_ID=42220, CELO_RPC_URL, SCOUT_ESCROW_ADDRESS,
+# fill CHAIN_ID=42220, CELO_RPC_URL, VERITY_ESCROW_ADDRESS,
 # ROUTER_PAY_TO, Privy creds, X402_API_KEY
 npm install
 npm run dev
@@ -41,7 +41,7 @@ Then, against the live deployment or localhost:
 
 1. Ask without paying: `GET /api/ask?q=What+is+maize+price+in+Kisumu` returns 402 with payment requirements.
 2. Pay $0.05 USDC over x402 and retry: returns `{ bountyId, escrowTxHash }`.
-3. Submit two matching answers via `submitResponse` on ScoutEscrow (two independent wallets).
+3. Submit two matching answers via `submitResponse` on VerityEscrow (two independent wallets).
 4. Run the verifier: `DAY6_BOUNTY_ID=<id> npx tsx scripts/day6-verify-bounty.mts` settles, then converts to cNGN once the $1.00 batch floor is reached.
 5. Check [PROOF.md](./PROOF.md): every mainnet tx hash, block number, and what is still pending.
 
@@ -75,7 +75,7 @@ server wallet. Live probe evidence and tx slots are in [PROOF.md](./PROOF.md).
 ## Altana cap and revoke explainer
 
 The router runs under an Altana session key, not the admin key: allowlist
-restricted to `ScoutEscrow` plus payout tokens, a daily spend cap around $2,
+restricted to `VerityEscrow` plus payout tokens, a daily spend cap around $2,
 and expiry after Dec 7. Every grant is public in the Altana Keystore. Revoking
 is one transaction (`npx tsx scripts/revoke-altana-session.mts`, or the Revoke
 button on the landing page), after which the agent stops immediately while
@@ -101,7 +101,7 @@ friend-funded wallets that the builder never financed.
 
 - `app/`: Next.js app (landing page, bounties, contribute flow, wallet, login, agent console, Altana revoke UI)
 - `agents/router/`: the router agent (x402, bounty, decider, verifier, textile, buy, altana, attribution)
-- `contracts/src/`: `ScoutEscrow.sol`, `ScoutReputation.sol`, interfaces
+- `contracts/src/`: `VerityEscrow.sol`, `VerityReputation.sol`, interfaces
 - `scripts/`: deploys, day-6 loop helpers, Altana grant/revoke, seed, simulate
 - `docs/`: `ARCHITECTURE.md`, `ROUTER.md`, `DEPLOY.md`, `MAINNET_CHECKLIST.md`
 - `deployments/`: mainnet deployment record
@@ -116,8 +116,8 @@ friend-funded wallets that the builder never financed.
 
 ## Contracts (Celo Mainnet 42220)
 
-- `ScoutEscrow` `0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6`
-- `ScoutReputation` `0x29bb83558cd52dc1001dcf76706dccb42f92752f`
+- `VerityEscrow` `0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6`
+- `VerityReputation` `0x29bb83558cd52dc1001dcf76706dccb42f92752f`
 - Router / Privy server wallet (PayTo) `0xf6C95fE38eFbcBdf2Faffa4A21b256033CA84cD5`
 - ERC-8004 agent #9971 (registry `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`)
 - Builder tag `celo_b69952d23f53` (ERC-8021, appended to tx calldata in `agents/router/signer.ts` via `@celo/attribution-tags`, before the first counted action)

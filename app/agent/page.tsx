@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChainRef, Dl, Eyebrow, Notice, btn, field } from '@/components/ui';
-import { useScoutAuth } from '@/components/auth/ScoutAuth';
+import { useVerityAuth } from '@/components/auth/VerityAuth';
 import { useSignTypedData } from '@privy-io/react-auth';
 import { useNetwork } from '@/components/useNetwork';
 import { Money } from '@/components/Currency';
@@ -51,7 +51,7 @@ function decodeTerms(header: string | null): { terms: Terms | null; error: strin
 
 export default function AgentConsole() {
   const net = useNetwork();
-  const auth = useScoutAuth();
+  const auth = useVerityAuth();
   const { signTypedData } = useSignTypedData();
   const reduce = useReducedMotion();
   const [question, setQuestion] = useState(SAMPLES[0]);
@@ -363,7 +363,7 @@ export default function AgentConsole() {
             <pre className="overflow-x-auto rounded-xl bg-surface p-4 font-mono text-[12px] leading-6 text-stone">
               <span className="text-faint">{'# 1. ask (unpaid)'}</span>
               {'\n'}
-              <span className="text-ivory">GET</span> https://scout-black-gamma.vercel.app/api/ask?q=maize+price+in+Kisumu
+              <span className="text-ivory">GET</span> https://verity-black-gamma.vercel.app/api/ask?q=maize+price+in+Kisumu
               {'\n'}
               <span className="text-amber">402</span> payment-required: 0.05 USDC · eip155:42220
               {'\n\n'}
@@ -399,7 +399,7 @@ export default function AgentConsole() {
               </p>
             </div>
             <p className="mt-4 text-xs leading-relaxed text-faint">
-              Read results at <span className="font-mono text-stone">/api/bounties/:id</span>. Scout is an ERC-8004
+              Read results at <span className="font-mono text-stone">/api/bounties/:id</span>. Verity is an ERC-8004
               agent; its registration file lives at <span className="font-mono text-stone">/agent-registration.json</span>.
             </p>
           </div>

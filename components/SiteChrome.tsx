@@ -3,14 +3,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { useScoutAuth } from '@/components/auth/ScoutAuth';
+import { useVerityAuth } from '@/components/auth/VerityAuth';
 import { CurrencySwitch } from '@/components/CurrencySwitch';
 import { LogoLockup } from '@/components/Logo';
 import { ThemeToggle, useTheme } from '@/components/Theme';
 import { CopyButton } from '@/components/ui';
 import { Money } from '@/components/Currency';
 import { useNetwork } from '@/components/useNetwork';
-import { shortAddr } from '@/lib/scout';
+import { shortAddr } from '@/lib/verity';
 
 const NAV = [
   { href: '/bounties', label: 'Explore' },
@@ -91,7 +91,7 @@ function AccountBalance({ address }: { address: string | null }) {
 }
 
 function Account() {
-  const auth = useScoutAuth();
+  const auth = useVerityAuth();
   const [open, setOpen] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
@@ -223,12 +223,12 @@ export function SiteHeader() {
 
 function HeaderInner() {
   const path = usePathname();
-  const auth = useScoutAuth();
+  const auth = useVerityAuth();
   const address = auth.authenticated ? auth.address : null;
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-obsidian/85 backdrop-blur-md supports-[backdrop-filter]:bg-obsidian/70">
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4 sm:px-6">
-        <Link href="/" className="flex items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivory" aria-label="Scout home">
+        <Link href="/" className="flex items-center rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ivory" aria-label="Verity home">
           <HeaderLockup />
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main">

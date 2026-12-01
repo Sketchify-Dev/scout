@@ -1,5 +1,5 @@
 /**
- * Register Scout's ERC-8004 identity from the Privy agent wallet.
+ * Register Verity's ERC-8004 identity from the Privy agent wallet.
  *
  * register() mints the identity NFT to msg.sender and publishes msg.sender as
  * the agent's payment wallet, so this must run from the wallet that is also
@@ -63,7 +63,7 @@ if (!process.argv.includes('--confirm')) {
 
 const outFile = 'deployments/erc8004-42220.json';
 if (existsSync(outFile)) {
-  console.error(`${outFile} already exists. Scout is already registered. Use setAgentURI to change the file.`);
+  console.error(`${outFile} already exists. Verity is already registered. Use setAgentURI to change the file.`);
   process.exit(1);
 }
 
@@ -92,8 +92,8 @@ async function fetchLiveFile(url: string) {
 const res = await fetchLiveFile(agentURI);
 const file = (await res.json()) as { name?: string; services?: Array<{ name: string; endpoint: string }> };
 const walletEntry = file.services?.find((s) => s.name === 'wallet')?.endpoint ?? '';
-if (file.name !== 'Scout' || !walletEntry.toLowerCase().endsWith(walletAddress.toLowerCase())) {
-  throw new Error(`${agentURI} does not describe Scout with wallet ${walletAddress}. Check APP_URL and the deployment env.`);
+if (file.name !== 'Verity' || !walletEntry.toLowerCase().endsWith(walletAddress.toLowerCase())) {
+  throw new Error(`${agentURI} does not describe Verity with wallet ${walletAddress}. Check APP_URL and the deployment env.`);
 }
 
 const rpcUrl = process.env.DEPLOY_RPC_URL ?? 'https://forno.celo.org';
@@ -156,5 +156,5 @@ writeFileSync(
   ),
 );
 
-console.log(`\nScout is ERC-8004 agent #${agentId}. Wrote ${outFile}.`);
+console.log(`\nVerity is ERC-8004 agent #${agentId}. Wrote ${outFile}.`);
 console.log(`Next: set ERC8004_AGENT_ID=${agentId} in the deployment env and redeploy, so the file lists the registration.`);

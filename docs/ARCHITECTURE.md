@@ -1,18 +1,18 @@
-# Scout: Architecture
+# Verity: Architecture
 
-> Agents can think, but they cannot see. Scout lets an agent hire a verified human
+> Agents can think, but they cannot see. Verity lets an agent hire a verified human
 > for five cents to go look.
 
 Celo track, "Agents on Open Rails" (Loops House). Submission deadline: 2026-11-09.
 
 ## 1. The two payment rails
 
-Scout deliberately uses two different rails, because they solve two different problems.
+Verity deliberately uses two different rails, because they solve two different problems.
 
 | Rail | Who pays whom | Mechanism | Why this one |
 |---|---|---|---|
-| **A2A service payment** | Requester Agent -> Scout Router | x402 over HTTP, USDC, EIP-3009 gasless authorization | The requester is software. It should pay for a service in-band, in the same request, with no wallet UX and no pre-funded account. |
-| **Agent-to-human payout** | Scout Escrow -> human responders | Direct ERC-20 transfers on Celo | Payouts are ~$0.05. They must be final, auditable, and land in a wallet the recipient already spends from (MiniPay). |
+| **A2A service payment** | Requester Agent -> Verity Router | x402 over HTTP, USDC, EIP-3009 gasless authorization | The requester is software. It should pay for a service in-band, in the same request, with no wallet UX and no pre-funded account. |
+| **Agent-to-human payout** | Verity Escrow -> human responders | Direct ERC-20 transfers on Celo | Payouts are ~$0.05. They must be final, auditable, and land in a wallet the recipient already spends from (MiniPay). |
 
 Rail A is why this is an *agent* project. Rail B is why it can only be Celo:
 a $0.05 payout is not economic anywhere that fees are $0.30.
@@ -20,7 +20,7 @@ a $0.05 payout is not economic anywhere that fees are $0.30.
 ## 2. Pipeline
 
 ```
-Requester Agent                Scout Router              Humans            Verifier Agent
+Requester Agent                Verity Router              Humans            Verifier Agent
       |                             |                       |                     |
       |-- GET /ask?q=... ---------->|                       |                     |
       |<-- 402 Payment Required ----|                       |                     |
@@ -59,7 +59,7 @@ slash it. We are not doing that, for two reasons:
    micro-earners in emerging markets defeats the entire point of the product.
 2. **Withholding is already sufficient.** An outlier response simply is not paid.
 
-Instead, accuracy is enforced by **reputation-weighted selection** (`ScoutReputation`):
+Instead, accuracy is enforced by **reputation-weighted selection** (`VerityReputation`):
 consensus responders gain score, outliers lose it, and dispatch prefers high-scoring
 responders. Sybil resistance comes from proof-of-personhood at registration (Self
 Protocol), not from capital at risk. This is both more humane and a better fit for

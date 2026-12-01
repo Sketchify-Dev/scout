@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
-import { CURRENCIES, type DisplayCurrency } from '@/lib/scout';
+import { CURRENCIES, type DisplayCurrency } from '@/lib/verity';
 import { useCurrency } from './Currency';
 
 const EASE = [0.22, 1, 0.36, 1] as const;

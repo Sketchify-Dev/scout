@@ -1,4 +1,4 @@
-# Scout: deploy guide
+# Verity: deploy guide
 
 Target: Celo Mainnet (chain id 42220). Only Mainnet counts for the hackathon.
 The deployer, owner, verifier, and router are all the Privy agent wallet for
@@ -48,7 +48,7 @@ blocks.
 No API key needed via Sourcify:
 
 ```bash
-forge verify-contract <address> contracts/src/ScoutEscrow.sol:ScoutEscrow \
+forge verify-contract <address> contracts/src/VerityEscrow.sol:VerityEscrow \
   --chain 42220 --verifier sourcify
 ```
 
@@ -62,8 +62,8 @@ Copy the printed lines into `.env`, and switch the chain:
 ```bash
 CHAIN_ID=42220
 CELO_RPC_URL=https://forno.celo.org
-SCOUT_ESCROW_ADDRESS=<from deploy output>
-SCOUT_ESCROW_DEPLOY_BLOCK=<from deploy output>
+VERITY_ESCROW_ADDRESS=<from deploy output>
+VERITY_ESCROW_DEPLOY_BLOCK=<from deploy output>
 ALLOW_DEV_BYPASS=false
 ```
 

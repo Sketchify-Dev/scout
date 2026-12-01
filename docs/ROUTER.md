@@ -1,4 +1,4 @@
-# Scout Router: run guide
+# Verity Router: run guide
 
 One `next dev` runs the whole demo: the router agent is `GET /api/ask`, the
 demo read endpoint is `GET /api/bounty/<id>`, and the frontend (next) calls both.
@@ -9,7 +9,7 @@ demo read endpoint is `GET /api/bounty/<id>`, and the frontend (next) calls both
   x402 payment requirements (exact scheme, Celo network, USDC, payTo).
 - Same URL with an `X-PAYMENT` header returns **200** with
   `{ bountyId, escrowTxHash, settlement, pricing }` after settling first and
-  posting the bounty to `ScoutEscrow` second.
+  posting the bounty to `VerityEscrow` second.
 - `GET /api/bounty/<id>` returns escrow state. Unpaid, for the demo UI.
 - `POST /api/bounty/<id>/settle` runs the verifier: consensus pays on-chain,
   a split returns `{ settled: false }` and sends no transaction.
@@ -52,7 +52,7 @@ funded from there. The route checks this on every paid call.
 
 ```bash
 cp .env.example .env
-# fill CHAIN_ID, CELO_RPC_URL, SCOUT_ESCROW_ADDRESS, ROUTER_PAY_TO, ROUTER_PRIVATE_KEY
+# fill CHAIN_ID, CELO_RPC_URL, VERITY_ESCROW_ADDRESS, ROUTER_PAY_TO, ROUTER_PRIVATE_KEY
 npm run dev
 # 1. see the 402:
 curl 'http://localhost:3000/api/ask?q=What+is+maize+selling+for+in+Kisumu'

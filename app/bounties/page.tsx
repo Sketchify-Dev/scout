@@ -6,7 +6,7 @@ import { EmptyState, Notice, PhaseBadge, Skeleton } from '@/components/ui';
 import { btn, field } from '@/lib/styles';
 import { Money } from '@/components/Currency';
 import { useNetwork } from '@/components/useNetwork';
-import { phaseOf, timeLeft, type ChainStatus, type Phase } from '@/lib/scout';
+import { phaseOf, timeLeft, type ChainStatus, type Phase } from '@/lib/verity';
 
 interface Row {
   bountyId: string;

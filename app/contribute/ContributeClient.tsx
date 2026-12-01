@@ -4,12 +4,12 @@ import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { useScoutAuth } from '@/components/auth/ScoutAuth';
+import { useVerityAuth } from '@/components/auth/VerityAuth';
 import { ChainRef, EmptyState, Eyebrow, Notice, PhaseBadge, Skeleton } from '@/components/ui';
 import { btn, field } from '@/lib/styles';
 import { Money } from '@/components/Currency';
 import { useNetwork } from '@/components/useNetwork';
-import { phaseOf, shortAddr, timeLeft, type ChainStatus } from '@/lib/scout';
+import { phaseOf, shortAddr, timeLeft, type ChainStatus } from '@/lib/verity';
 
 interface Task {
   bountyId: string;
@@ -147,7 +147,7 @@ function WalletCard({ address, identity, onBalance }: { address: string; identit
  * The send carries the same ERC-8021 builder tag as every other transaction.
  */
 function ClaimCard({ address }: { address: string }) {
-  const auth = useScoutAuth();
+  const auth = useVerityAuth();
   const net = useNetwork();
   const [balances, setBalances] = useState<Array<{ token: string; amount: string }> | null>(null);
   const [claiming, setClaiming] = useState(false);
@@ -239,7 +239,7 @@ function Composer({
   canSubmit: boolean;
   onDone: () => void;
 }) {
-  const auth = useScoutAuth();
+  const auth = useVerityAuth();
   const net = useNetwork();
   const [answer, setAnswer] = useState('');
   const [state, setState] = useState<'idle' | 'signing' | 'done' | 'error'>('idle');
@@ -327,7 +327,7 @@ const OUTCOME: Record<string, { label: string; cls: string }> = {
 };
 
 export function ContributeClient() {
-  const auth = useScoutAuth();
+  const auth = useVerityAuth();
   const params = useSearchParams();
   const reduce = useReducedMotion();
   const preselect = params.get('bounty');
@@ -367,7 +367,7 @@ export function ContributeClient() {
     if (!auth.authenticated || !auth.address) return;
     let stop = false;
     try {
-      if (window.localStorage.getItem(`scout-welcomed-${auth.address.toLowerCase()}`)) return;
+      if (window.localStorage.getItem(`verity-welcomed-${auth.address.toLowerCase()}`)) return;
     } catch {
       return;
     }
@@ -380,7 +380,7 @@ export function ContributeClient() {
       .then((b) => {
         if (!stop && (b.sent || b.skipped)) {
           try {
-            window.localStorage.setItem(`scout-welcomed-${auth.address!.toLowerCase()}`, '1');
+            window.localStorage.setItem(`verity-welcomed-${auth.address!.toLowerCase()}`, '1');
           } catch {
             // Ignore.
           }

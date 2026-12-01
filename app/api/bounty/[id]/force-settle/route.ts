@@ -2,7 +2,7 @@ import type { NextRequest } from 'next/server';
 import { getConfig } from '@/agents/router/config';
 import { getSigner } from '@/agents/router/signer';
 import { forceSettleBounty, getBountyStatus } from '@/agents/router/bounty';
-import { SETTLEMENT_GRACE_SECONDS } from '@/lib/scout';
+import { SETTLEMENT_GRACE_SECONDS } from '@/lib/verity';
 
 /**
  * POST /api/bounty/<id>/force-settle - the liveness backstop.

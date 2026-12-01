@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { isAddress } from 'viem';
-import { useScoutAuth } from '@/components/auth/ScoutAuth';
+import { useVerityAuth } from '@/components/auth/VerityAuth';
 import { ChainRef, Eyebrow, Notice, Skeleton } from '@/components/ui';
 import { btn, field } from '@/lib/styles';
 import { Money } from '@/components/Currency';
@@ -19,7 +19,7 @@ interface Balances {
  * wallet, or send USDC to anyone from the embedded wallet.
  */
 function WalletHome({ address }: { address: string }) {
-  const auth = useScoutAuth();
+  const auth = useVerityAuth();
   const net = useNetwork();
   const [balances, setBalances] = useState<Balances | null>(null);
   const [to, setTo] = useState('');
@@ -97,7 +97,7 @@ function WalletHome({ address }: { address: string }) {
         <div>
           <h2 className="text-xl font-semibold text-ivory">Send USDC</h2>
           <p className="mt-1 text-sm leading-relaxed text-stone">
-            Your wallet signs directly. Scout only relays; it never holds your keys or your money.
+            Your wallet signs directly. Verity only relays; it never holds your keys or your money.
           </p>
         </div>
         {state === 'done' && hash ? (
@@ -154,7 +154,7 @@ function WalletHome({ address }: { address: string }) {
         <div>
           <h2 className="text-xl font-semibold text-ivory">Protect this wallet</h2>
           <p className="mt-1 text-sm leading-relaxed text-stone">
-            Two optional layers, both in Privy windows where Scout never sees your secrets.
+            Two optional layers, both in Privy windows where Verity never sees your secrets.
           </p>
         </div>
         <ul className="flex flex-col gap-3 text-sm leading-relaxed text-stone">
@@ -211,7 +211,7 @@ function WalletHome({ address }: { address: string }) {
           <p className={`text-sm ${secureTone === 'jade' ? 'text-jade' : 'text-blood'}`}>{secureMsg}</p>
         )}
         <p className="text-xs leading-relaxed text-faint">
-          No password or code you enter here ever reaches Scout. If you lose both the login and the
+          No password or code you enter here ever reaches Verity. If you lose both the login and the
           recovery password, the wallet cannot be recovered, so back up the secret too.
         </p>
       </section>
@@ -287,7 +287,7 @@ function WalletHome({ address }: { address: string }) {
 }
 
 export function WalletClient() {
-  const auth = useScoutAuth();
+  const auth = useVerityAuth();
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6 sm:py-16">
       <header className="flex flex-col gap-3">

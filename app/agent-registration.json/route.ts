@@ -25,10 +25,10 @@ export async function GET() {
 
     return Response.json({
       type: 'https://eips.ethereum.org/EIPS/eip-8004#registration-v1',
-      name: 'Scout',
+      name: 'Verity',
       description:
         'Ground truth for agents. An agent pays a $0.05 USDC bounty over x402, humans answer what it cannot see, and a verifier pays the answers that agree, on Celo.',
-      image: `${appUrl}/scout-icon.svg`,
+      image: `${appUrl}/verity-icon.svg`,
       services: [
         { name: 'web', endpoint: appUrl },
         { name: 'x402', endpoint: `${appUrl}/api/ask` },
