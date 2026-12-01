@@ -12,7 +12,7 @@ import { Money } from '@/components/Currency';
 const SAMPLES = [
   'What is maize selling for per kg in Kisumu market today?',
   'Is the pharmacy at Nyabugogo bus park in Kigali open right now?',
-  'What does a 2kg bag of rice cost at Makola market in Accra this week?',
+  'What does a 2kg bag of rice cost in cNGN at Makola market in Accra this week?',
 ];
 
 interface Terms {
@@ -47,6 +47,15 @@ function decodeTerms(header: string | null): { terms: Terms | null; error: strin
   } catch {
     return { terms: null, error: null };
   }
+}
+
+function curlFor(question: string): string {
+  return `curl -i "https://verity-black-gamma.vercel.app/api/ask?q=${encodeURIComponent(question)}"`;
+}
+
+function fetchFor(question: string): string {
+  return `const res = await fetch("/api/ask?q=${encodeURIComponent(question)}");
+// 402: read the PAYMENT-REQUIRED header for terms, sign, retry with PAYMENT-SIGNATURE.`;
 }
 
 export default function AgentConsole() {
@@ -281,6 +290,22 @@ export default function AgentConsole() {
                     ['Scheme', <span key="s" className="font-mono text-[13px]">{terms.scheme} · EIP-3009</span>],
                   ]}
                 />
+<div className="mt-3 flex flex-wrap gap-2">
+<button
+type="button"
+onClick={() => void navigator.clipboard.writeText(curlFor(question.trim()))}
+className="rounded-full border border-line px-3 py-1.5 font-mono text-[11px] text-stone hover:text-ivory"
+>
+Copy curl
+</button>
+<button
+type="button"
+onClick={() => void navigator.clipboard.writeText(fetchFor(question.trim()))}
+className="rounded-full border border-line px-3 py-1.5 font-mono text-[11px] text-stone hover:text-ivory"
+>
+Copy fetch
+</button>
+</div>
               </motion.div>
             )}
           </AnimatePresence>
