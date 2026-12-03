@@ -51,7 +51,7 @@ function decodeTerms(header: string | null): { terms: Terms | null; error: strin
 }
 
 function curlFor(question: string): string {
-  return `curl -i "https://verity-black-gamma.vercel.app/api/ask?q=${encodeURIComponent(question)}"`;
+  return `curl -i "${window.location.origin}/api/ask?q=${encodeURIComponent(question)}"`;
 }
 
 function fetchFor(question: string): string {
@@ -391,7 +391,7 @@ Copy fetch
             <pre className="overflow-x-auto rounded-xl bg-surface p-4 font-mono text-[12px] leading-6 text-stone">
               <span className="text-faint">{'# 1. ask (unpaid)'}</span>
               {'\n'}
-              <span className="text-ivory">GET</span> https://verity-black-gamma.vercel.app/api/ask?q=maize+price+in+Kisumu
+              <span className="text-ivory">GET</span> /api/ask?q=maize+price+in+Kisumu
               {'\n'}
               <span className="text-amber">402</span> payment-required: 0.05 USDC · eip155:42220
               {'\n\n'}

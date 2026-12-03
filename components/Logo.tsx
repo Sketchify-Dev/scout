@@ -39,7 +39,7 @@ export function LogoMark({ size = 40, variant = 'icon', className }: LogoMarkPro
 }
 
 interface LogoLockupProps {
-	/** 'light' = eye tile for light surfaces; 'dark' = flat mark for dark surfaces. The wordmark follows the theme ink either way. */
+	/** Kept for call sites; the tile is always the black Iris tile so the brand mark never washes out. The wordmark follows the theme ink. */
 	variant?: 'light' | 'dark';
 	/** Height of the eye tile in px; the wordmark scales with it. */
 	height?: number;
@@ -47,11 +47,14 @@ interface LogoLockupProps {
 }
 
 /**
- * Full lockup: the Iris eye tile plus VERITY as styled HTML text, never a
+ * Full lockup: the black Iris tile plus VERITY as styled HTML text, never a
  * baked-in SVG wordmark. The old lockup SVGs drew the previous name as
  * vector paths and were only renamed, never redrawn, so they are deleted
- * and this component replaces them. Text stays crisp at every size, follows
- * the light/dark theme ink, and can never ship a stale wordmark again.
+ * and this component replaces them. The tile is always the black version
+ * (dark rounded tile, cream eye, lime pupil) in the header, footer, login,
+ * emails, and favicon, so it reads as one mark; only the wordmark follows
+ * the light/dark theme ink. Text stays crisp at every size and can never
+ * ship a stale wordmark again.
  */
 export function LogoLockup({ variant = 'light', height = 30, className }: LogoLockupProps) {
 	return (
@@ -61,7 +64,7 @@ export function LogoLockup({ variant = 'light', height = 30, className }: LogoLo
 			role="img"
 			aria-label="Verity"
 		>
-			<LogoMark size={height} variant={variant === 'light' ? 'icon' : 'mark'} className="shrink-0" />
+			<LogoMark size={height} variant="icon" className="shrink-0" />
 			<span
 				aria-hidden
 				style={{ fontSize: Math.round(height * 0.42), letterSpacing: '0.22em', fontWeight: 700, transform: 'translateY(1px)' }}

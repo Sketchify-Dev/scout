@@ -145,6 +145,9 @@ function cacheKey(cfg: RouterConfig): string {
  * while older ones resolved fine. Scanning backwards and stopping as soon as
  * every requested id is found makes the cost proportional to how new the
  * bounty is, which is exactly the common case: the page someone just posted.
+ *
+ * Three chunks per round keep a cold function ~3x faster; a failed window
+ * waits and retries once instead of failing the whole page.
  */
 async function createdEvents(
   cfg: RouterConfig,
@@ -163,35 +166,58 @@ async function createdEvents(
   if (found.size === needed.size) return found;
 
   const floor = cfg.escrowDeployBlock ?? BigInt(0);
-  let to = await client.getBlockNumber();
-  while (to >= floor && found.size < needed.size) {
-    const from = to - CHUNK + BigInt(1) >= floor ? to - CHUNK + BigInt(1) : floor;
-    const logs = await client.getContractEvents({
-      address: cfg.escrow,
-      abi: explorerAbi,
-      eventName: 'BountyCreated',
-      fromBlock: from,
-      toBlock: to,
-    });
-    for (const log of logs) {
-      const args = log.args as { bountyId?: bigint; prompt?: string };
-      if (args.bountyId === undefined || typeof args.prompt !== 'string') continue;
-      const id = args.bountyId.toString();
-      const entry = {
-        question: args.prompt,
-        tx: log.transactionHash as Hash,
-        block: log.blockNumber as bigint,
-      };
-      // Cache every creation seen, not only the requested ones: the list
-      // endpoint asks for a window and neighbouring pages benefit.
-      if (!createdCache || createdCache.key !== cacheKey(cfg)) {
-        createdCache = { key: cacheKey(cfg), scannedTo: BigInt(0), byId: new Map() };
+  const head = await client.getBlockNumber();
+  const CONCURRENCY = 3;
+  async function fetchWindow(from: bigint, upto: bigint): Promise<Array<{ args: unknown; transactionHash: Hash; blockNumber: bigint }>> {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        return (await client.getContractEvents({
+          address: cfg.escrow,
+          abi: explorerAbi,
+          eventName: 'BountyCreated',
+          fromBlock: from,
+          toBlock: upto,
+        })) as Array<{ args: unknown; transactionHash: Hash; blockNumber: bigint }>;
+      } catch (error) {
+        if (attempt >= 1) throw error;
+        await new Promise((r) => setTimeout(r, 800));
       }
-      createdCache.byId.set(id, entry);
-      if (needed.has(id)) found.set(id, entry);
     }
-    if (from === floor) break;
-    to = from - BigInt(1);
+  }
+  let to = head;
+  while (to >= floor && found.size < needed.size) {
+    const ranges: Array<[bigint, bigint]> = [];
+    let cursor = to;
+    for (let i = 0; i < CONCURRENCY && cursor >= floor; i++) {
+      const from = cursor - CHUNK + BigInt(1) >= floor ? cursor - CHUNK + BigInt(1) : floor;
+      ranges.push([from, cursor]);
+      if (from === floor) {
+        cursor = floor - BigInt(1);
+        break;
+      }
+      cursor = from - BigInt(1);
+    }
+    const pages = await Promise.all(ranges.map(([from, upto]) => fetchWindow(from, upto)));
+    for (const page of pages) {
+      for (const log of page) {
+        const args = log.args as { bountyId?: bigint; prompt?: string };
+        if (args.bountyId === undefined || typeof args.prompt !== 'string') continue;
+        const id = args.bountyId.toString();
+        const entry = {
+          question: args.prompt,
+          tx: log.transactionHash as Hash,
+          block: log.blockNumber as bigint,
+        };
+        // Cache every creation seen, not only the requested ones: the list
+        // endpoint asks for a window and neighbouring pages benefit.
+        if (!createdCache || createdCache.key !== cacheKey(cfg)) {
+          createdCache = { key: cacheKey(cfg), scannedTo: BigInt(0), byId: new Map() };
+        }
+        createdCache.byId.set(id, entry);
+        if (needed.has(id)) found.set(id, entry);
+      }
+    }
+    to = cursor;
   }
   return found;
 }
