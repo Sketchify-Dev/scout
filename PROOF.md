@@ -14,6 +14,9 @@ Chain: Celo Mainnet (42220) only for scored activity.
 
 - VerityEscrow: 0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6
 - VerityReputation: 0x29bb83558cd52dc1001dcf76706dccb42f92752f
+- Bounty cleanup policy: bounties are never deleted. Expired bounties with
+  zero answers stay visible as Expired (Refundable) and anyone may call
+  `refundExpired` to return the full escrow to the requester.
 - Router / Privy server wallet (PayTo): 0xf6C95fE38eFbcBdf2Faffa4A21b256033CA84cD5
 - ERC-8004 agent id: 9971
 - ERC-8004 registry: 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432

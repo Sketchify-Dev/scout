@@ -44,7 +44,7 @@ export function phaseOf(b: PhaseInput, nowSec = Math.floor(Date.now() / 1000)): 
 export const PHASE_META: Record<Phase, { label: string; tone: 'citron' | 'amber' | 'jade' | 'stone' | 'blood'; hint: string }> = {
   gathering: { label: 'Gathering answers', tone: 'citron', hint: 'Open to human contributors.' },
   ready: { label: 'Ready to verify', tone: 'amber', hint: 'Answers are in. Waiting on the verifier.' },
-  expired: { label: 'Expired, no answers', tone: 'stone', hint: 'Nobody answered. Anyone can refund the requester.' },
+  expired: { label: 'Expired (Refundable)', tone: 'stone', hint: 'No answers. Escrow stays locked until anyone refunds it to the requester.' },
   settled: { label: 'Settled', tone: 'jade', hint: 'Verified and paid on-chain.' },
   forced: { label: 'Force-settled', tone: 'amber', hint: 'Verifier was silent; paid by the liveness backstop.' },
   refunded: { label: 'Refunded', tone: 'stone', hint: 'Escrow returned to the requester.' },

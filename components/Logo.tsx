@@ -20,10 +20,11 @@ interface LogoMarkProps {
  * The Iris: the eye artwork, served as static files. The component only picks
  * the variant and size; all geometry lives in public/verity-*.svg.
  *
- * The mark is three shapes (two cream arcs, one lime pupil), so unlike
- * the old 52KB path it stays crisp at any size. The padded tile gets rounded
- * corners, a hairline ring, and a soft shadow to sit on paper like an app
- * icon; the transparent mark is for dark surfaces and needs none of that.
+ * The mark is three shapes (two cream arcs closing into a full cream disc
+ * behind the pupil, one lime pupil), so unlike the old 52KB path it stays
+ * crisp at any size. The padded tile gets rounded corners, a hairline ring,
+ * and a soft shadow to sit on paper like an app icon; the transparent mark
+ * is for dark surfaces and needs none of that.
  */
 export function LogoMark({ size = 40, variant = 'icon', className }: LogoMarkProps) {
 	const framed = variant === 'icon';

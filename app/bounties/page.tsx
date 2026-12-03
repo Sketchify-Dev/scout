@@ -25,7 +25,7 @@ const FILTERS: Array<{ key: Filter; label: string; match: (p: Phase) => boolean 
   { key: 'gathering', label: 'Gathering', match: (p) => p === 'gathering' },
   { key: 'ready', label: 'Ready to verify', match: (p) => p === 'ready' },
   { key: 'settled', label: 'Settled', match: (p) => p === 'settled' || p === 'forced' },
-  { key: 'closed', label: 'Closed', match: (p) => p === 'expired' || p === 'refunded' },
+  { key: 'closed', label: 'Refundable', match: (p) => p === 'expired' || p === 'refunded' },
 ];
 
 function Progress({ got, need }: { got: number; need: number }) {

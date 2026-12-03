@@ -364,7 +364,7 @@ export function BountyView({ params }: { params: Promise<{ id: string }> }) {
                   )}
                   {phase === 'expired' && (
                     <p className="text-sm leading-relaxed text-stone">
-                      Closed with no answers, so nothing was judged and no split was paid. Anyone can call refundExpired on the escrow to return the full reward to the requester.
+                      Expired with no answers, so nothing was judged and no split was paid. The full escrow stays locked until anyone calls refundExpired on the escrow to return it to the requester.
                     </p>
                   )}
                 </div>
