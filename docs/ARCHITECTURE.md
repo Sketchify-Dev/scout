@@ -3,7 +3,7 @@
 > Agents can think, but they cannot see. Verity lets an agent hire a verified human
 > for five cents to go look.
 
-Celo track, "Agents on Open Rails" (Loops House). Submission deadline: 2026-11-09.
+Celo track, "Agents on Open Rails" (Loops House). Submission deadline: 2026-12-07 09:00 GMT.
 
 ## 1. The two payment rails
 
@@ -26,7 +26,7 @@ Requester Agent                Verity Router              Humans            Veri
       |<-- 402 Payment Required ----|                       |                     |
       |   (price, asset, payTo)     |                       |                     |
       |                             |                       |                     |
-      |-- GET + X-PAYMENT --------->|                       |                     |
+      |-- GET + PAYMENT-SIGNATURE --------->|                       |                     |
       |                             |-- settle via          |                     |
       |                             |   facilitator         |                     |
       |                             |                       |                     |
@@ -89,6 +89,6 @@ every external dependency we could not read the spec for sits behind an interfac
 - [ ] Celo Sepolia chain ID and RPC. Claimed: `11142220`, `https://forno.celo-sepolia.celo-testnet.org`. Confirm against Celo docs.
 - [ ] Alfajores retirement status.
 - [ ] USDC address on Celo Sepolia, and whether it implements EIP-3009.
-- [ ] x402 exact-scheme payload and `X-PAYMENT` header schema, and whether a facilitator supports Celo.
+- [ ] x402 exact-scheme payload and `PAYMENT-SIGNATURE` header schema (x402 v2), and whether a facilitator supports Celo.
 - [ ] Self Protocol contract addresses and verification flow on Celo Sepolia.
 - [ ] The actual Loops House judging rubric. Never read. Everything above infers it.

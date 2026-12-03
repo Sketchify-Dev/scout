@@ -55,6 +55,7 @@ real funds, and scored wallets must never be first funded by the builder.
   (USDC to USDT to cNGN + pro-rata transfers) executed and confirmed;
   see [PROOF.md](./PROOF.md). Scored rerun to independent wallets pending.
 - **Track 4 (co-primary): code-complete, mainnet grant deferred.**
+  Revoke control lives in the agent console (`POST /api/altana/revoke` + `AltanaRevoke` component); scored-run grant, execution, and revoke tx slots are PENDING in `PROOF.md`.
   Altana signer, grant, revoke, and UI all ship and test green; the live
   grant attempt priced first-time KeyStore registration at ~18.63 CELO
   against 0.10 funded, so the operator deferred it rather than risk the
@@ -78,7 +79,7 @@ The router runs under an Altana session key, not the admin key: allowlist
 restricted to `VerityEscrow` plus payout tokens, a daily spend cap around $2,
 and expiry after Dec 7. Every grant is public in the Altana Keystore. Revoking
 is one transaction (`npx tsx scripts/revoke-altana-session.mts`, or the Revoke
-button on the landing page), after which the agent stops immediately while
+button in the agent console), after which the agent stops immediately while
 funds stay safe in the owner-custodied wallet. Grant, execution, and revoke
 tx slots are in [PROOF.md](./PROOF.md).
 

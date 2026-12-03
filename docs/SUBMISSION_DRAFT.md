@@ -49,7 +49,7 @@ Contracts (Sourcify `exact_match`, verified 2026-10-16):
 
 - `VerityEscrow` `0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6` (deploy block 80216773): https://celoscan.io/address/0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6
 - `VerityReputation` `0x29bb83558cd52dc1001dcf76706dccb42f92752f`: https://celoscan.io/address/0x29bb83558cd52dc1001dcf76706dccb42f92752f
-- Builder tag (ERC-8021, on-chain constant and calldata suffix): `celo_0107eaa60597`
+- Builder tag (ERC-8021, in tx calldata before first counted action): `celo_b69952d23f53`. The deployed `VerityEscrow.BUILDER_TAG` constant still reads the previous hackathon's `celo_0107eaa60597`; the binding attribution for this entry is the new tag in live calldata plus the registered PayTo.
 
 Identity (ERC-8004, gating requirement, done):
 
@@ -60,11 +60,11 @@ Identity (ERC-8004, gating requirement, done):
 Attribution (binding, before the first countable action):
 
 - Router signer (Privy server wallet on Mainnet) and frontend wallet client both use `@celo/attribution-tags` `withAttribution`, so every router transaction carries the ERC-8021 suffix. PayTo wallet registered on the entry for x402 deals.
-- Proof, re-runnable: `node scripts/verify-attribution.mts --bounty 14` decodes creation tx `0x8bcae4ce72c71f54aab4e0001748323373781521aafc91ccb6c6f7a405b82cd6` to `celo_0107eaa60597` (schema 0) via the official SDK `verifyTx`. `node scripts/submission-check.mts` re-proves this plus 11 other gates on every run.
+- Proof, re-runnable: `node scripts/verify-attribution.mts --bounty 15` decodes creation tx `0xf098b3977765788cc636f7ac7c781b1fcad1b5eb071e0cbae9b2b233fb1a289f` to `celo_b69952d23f53` (schema 0) via the official SDK `verifyTx`. `node scripts/submission-check.mts` re-proves this plus 11 other gates on every run.
 
 ## 6. Real Mainnet evidence (not wash loops)
 
-On-chain state at submission time: 14 bounties posted, 9 settled with real payouts, 7 distinct human responder wallets, 15+ USDC funding payments of exactly 50000 base units ($0.05) into the router from a distinct payer.
+On-chain state at submission time: 15 bounties posted, 10 settled with real payouts, 7 distinct human responder wallets plus 2 rehearsal wallets on bounty 15, 15+ USDC funding payments of exactly 50000 base units ($0.05) into the router from a distinct payer. Bounty 15 is the November 30 rehearsal loop (2/2 consensus, tagged verify tx `0x59a38b7f...`). Bounties 10 to 14 are Expired with zero answers; their escrow stays refundable via `refundExpired` and they are not counted as payouts.
 
 Lead with these two (clean "agreement gets paid, outliers do not" stories):
 

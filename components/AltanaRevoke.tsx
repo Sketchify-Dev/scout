@@ -3,10 +3,11 @@
 import { useCallback, useState } from 'react';
 
 /**
- * Track 4 revoke demo. POST /api/altana/revoke revokes the session key, and
- * the next bounty tx through the signer surfaces the FAILED result as an
- * honest error instead of a hash. The UI shows the revoke tx and explains
- * what happens next, so a judge can see the cap is real.
+ * Track 4 session-key panel. States the live session limits (allowlist, daily
+ * cap, expiry), and POST /api/altana/revoke revokes the session key: the next
+ * bounty tx through the signer surfaces the FAILED result as an honest error
+ * instead of a hash. The UI shows the revoke tx and explains what happens
+ * next, so a judge can see the cap is real without leaving the landing page.
  */
 export function AltanaRevoke() {
   const [status, setStatus] = useState<'idle' | 'revoking' | 'revoked' | 'error'>('idle');
@@ -46,11 +47,17 @@ export function AltanaRevoke() {
       <h2 className="font-display text-2xl leading-tight text-ivory">
         The agent pays from a capped session key.
       </h2>
+      <dl className="mt-4 grid grid-cols-[minmax(0,8rem)_1fr] gap-x-4 gap-y-2 text-sm">
+        <div className="contents"><dt className="text-faint">Session wallet</dt><dd className="min-w-0 break-words font-mono text-[13px] text-ivory">0xf4408c2921b39c59808385eC4D1148120B645C06</dd></div>
+        <div className="contents"><dt className="text-faint">Allowlist</dt><dd className="text-ivory">VerityEscrow + USDC and payout tokens</dd></div>
+        <div className="contents"><dt className="text-faint">Daily cap</dt><dd className="text-ivory">Near $2</dd></div>
+        <div className="contents"><dt className="text-faint">Expiry</dt><dd className="text-ivory">After Dec 7</dd></div>
+        <div className="contents"><dt className="text-faint">Mainnet grant</dt><dd className="text-stone">Deferred: first-grant KeyStore registration prices near 18.63 CELO against a 0.10 balance</dd></div>
+      </dl>
       <p className="mt-3 max-w-[36rem] text-sm leading-relaxed text-stone">
-        The router wallet belongs to the operator. The agent only holds a session key limited to the
-        VerityEscrow and USDC contracts, with a daily spend cap and a hard expiry. The grant lives in the
-        Altana KeyStore on Celo mainnet. This button revokes that session in one tx. The next bounty call
-        then fails, and the failure is shown instead of a receipt.
+        The router wallet belongs to the operator. The agent only holds this session key, and the grant
+        lives in the Altana KeyStore on Celo mainnet. This button revokes that session in one tx.
+        The next bounty call then fails, and the failure is shown instead of a receipt.
       </p>
       <div className="mt-5 flex flex-wrap gap-3">
         <button

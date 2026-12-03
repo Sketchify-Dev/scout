@@ -8,7 +8,7 @@
  * answer the night before the cutoff.
  *
  * Usage:
- *   node scripts/submission-check.mts [--app https://...] [--bounty 14]
+ *   node scripts/submission-check.mts [--app https://...] [--bounty 15]
  */
 import { verifyTx } from '@celo/attribution-tags';
 
@@ -75,7 +75,7 @@ const cron = await get('/api/cron/auto-settle');
 check('auto-settle refuses callers without CRON_SECRET', cron.status === 401, `HTTP ${cron.status}`);
 
 // 4. A bounty creation tx carries the builder tag (proves the attribution path).
-const bountyId = flagValue('--bounty') ?? '14';
+const bountyId = flagValue('--bounty') ?? '15';
 const detailRes = await get(`/api/bounties/${bountyId}`);
 if (detailRes.status !== 200) {
   check(`bounty ${bountyId} readable`, false, `HTTP ${detailRes.status}`);

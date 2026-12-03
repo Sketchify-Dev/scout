@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChainRef, Dl, Eyebrow, Notice, btn, field } from '@/components/ui';
-import { AltanaRevoke } from '@/components/AltanaRevoke';
 import { useVerityAuth } from '@/components/auth/VerityAuth';
 import { useSignTypedData } from '@privy-io/react-auth';
 import { useNetwork } from '@/components/useNetwork';
@@ -385,8 +384,7 @@ Copy fetch
           </div>
 
 
-<AltanaRevoke />
-          <div className="rounded-3xl border border-line p-5 sm:p-6">
+<div className="rounded-3xl border border-line p-5 sm:p-6">
             <Eyebrow className="mb-4">From your own agent</Eyebrow>
             <pre className="overflow-x-auto rounded-xl bg-surface p-4 font-mono text-[12px] leading-6 text-stone">
               <span className="text-faint">{'# 1. ask (unpaid)'}</span>

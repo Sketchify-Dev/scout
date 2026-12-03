@@ -7,7 +7,7 @@
  *
  * Usage:
  *   node scripts/verify-attribution.mts --tx 0x...
- *   node scripts/verify-attribution.mts --bounty 14   (uses the bounty's creation tx)
+ *   node scripts/verify-attribution.mts --bounty 15   (uses the bounty's creation tx)
  */
 import { createPublicClient, http } from 'viem';
 import { celo } from 'viem/chains';

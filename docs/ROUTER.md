@@ -7,7 +7,7 @@ demo read endpoint is `GET /api/bounty/<id>`, and the frontend (next) calls both
 
 - `GET /api/ask?q=<question>` without payment returns **402** with the official
   x402 payment requirements (exact scheme, Celo network, USDC, payTo).
-- Same URL with an `X-PAYMENT` header returns **200** with
+- Same URL with a `PAYMENT-SIGNATURE` header (x402 v2; `X-PAYMENT` is the v1 name and arrives as no payment) returns **200** with
   `{ bountyId, escrowTxHash, settlement, pricing }` after settling first and
   posting the bounty to `VerityEscrow` second.
 - `GET /api/bounty/<id>` returns escrow state. Unpaid, for the demo UI.

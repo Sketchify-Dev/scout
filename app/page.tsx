@@ -3,6 +3,7 @@ import { HeroTheater } from '@/components/HeroTheater';
 import { Reveal } from '@/components/Reveal';
 import { VerifiedLoop } from '@/components/VerifiedLoop';
 import { CorridorProof } from '@/components/CorridorProof';
+import { AltanaRevoke } from '@/components/AltanaRevoke';
 import { btn } from '@/lib/styles';
 
 const STEPS = [
@@ -98,23 +99,17 @@ export default function Home() {
 </div>
 </Reveal>
 
-{/* Track 4: capped session keys, for judges. The live revoke control lives
-in the agent console, not on the marketing surface. */}
+{/* Track 4: capped session keys + live revoke, one block for judges. */}
 <Reveal>
-<details className="mt-8 rounded-3xl border border-line p-5 sm:p-6">
-<summary className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
-Altana Smart Agentic Wallets · Track 4 · agent wallet safety for judges
-</summary>
-<p className="mt-3 max-w-[36rem] text-sm leading-relaxed text-stone">
+<div className="mt-8">
+<AltanaRevoke />
+<p className="mt-3 max-w-[36rem] text-xs leading-relaxed text-faint">
 The router acts through a capped Altana session key: allowlisted to VerityEscrow plus payout
-tokens, a daily spend cap near $2, expiry after Dec 7, revocable in one transaction. The session
-key is the agent safety story: even if the agent key leaks, the loss is bounded and the operator
-can revoke it instantly while funds stay in the owner-custodied wallet. Code-complete and tested;
-the mainnet grant is deferred (first-grant KeyStore registration prices near 18.63 CELO against a
-0.10 balance).
-See PROOF.md for the priced attempt, and the agent console for the live revoke control.
+tokens, a daily spend cap near $2, expiry after Dec 7, revocable in one transaction above.
+Code-complete and tested; the mainnet grant is deferred (first-grant KeyStore registration
+prices near 18.63 CELO against a 0.10 balance). See PROOF.md for the priced attempt.
 </p>
-</details>
+</div>
 </Reveal>
 
  {/* Problem */}

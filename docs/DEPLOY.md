@@ -75,7 +75,7 @@ Deploying is not a countable deal. These must be done before the first
 bounty, because attribution can never be credited retroactively:
 
 - ERC-8021 marker encoding verified against celo-org/attribution-tags
-  BUILDERS.md (`agents/router/attribution.ts` is still a placeholder format).
+  BUILDERS.md (`agents/router/signer.ts` `withAttribution` via the official SDK, proven live with `node scripts/verify-attribution.mts --bounty 15` (`celo_b69952d23f53`, schema 0)).
 - ERC-8004 identity registered from the agent wallet.
 - A Celo-supporting x402 facilitator set in `X402_FACILITATOR_URL`.
 - `HUMAN_REGISTRY` is zero at deploy (personhood gate off). The owner can

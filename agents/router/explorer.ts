@@ -167,57 +167,44 @@ async function createdEvents(
 
   const floor = cfg.escrowDeployBlock ?? BigInt(0);
   const head = await client.getBlockNumber();
-  const CONCURRENCY = 3;
-  async function fetchWindow(from: bigint, upto: bigint): Promise<Array<{ args: unknown; transactionHash: Hash; blockNumber: bigint }>> {
-    for (let attempt = 0; ; attempt++) {
-      try {
-        return (await client.getContractEvents({
-          address: cfg.escrow,
-          abi: explorerAbi,
-          eventName: 'BountyCreated',
-          fromBlock: from,
-          toBlock: upto,
-        })) as Array<{ args: unknown; transactionHash: Hash; blockNumber: bigint }>;
-      } catch (error) {
-        if (attempt >= 1) throw error;
-        await new Promise((r) => setTimeout(r, 800));
+  const missing = [...needed].filter((id) => !found.has(id));
+  for (const id of missing) {
+    let from = floor;
+    while (from <= head && !found.has(id)) {
+      const to = from + CHUNK - BigInt(1) < head ? from + CHUNK - BigInt(1) : head;
+      let page: Array<{ args: unknown; transactionHash: Hash; blockNumber: bigint }> = [];
+      for (let attempt = 0; ; attempt++) {
+        try {
+          page = (await client.getContractEvents({
+            address: cfg.escrow,
+            abi: explorerAbi,
+            eventName: 'BountyCreated',
+            args: { bountyId: BigInt(id) },
+            fromBlock: from,
+            toBlock: to,
+          })) as Array<{ args: unknown; transactionHash: Hash; blockNumber: bigint }>;
+          break;
+        } catch (error) {
+          if (attempt >= 1) throw error;
+          await new Promise((r) => setTimeout(r, 800));
+        }
       }
-    }
-  }
-  let to = head;
-  while (to >= floor && found.size < needed.size) {
-    const ranges: Array<[bigint, bigint]> = [];
-    let cursor = to;
-    for (let i = 0; i < CONCURRENCY && cursor >= floor; i++) {
-      const from = cursor - CHUNK + BigInt(1) >= floor ? cursor - CHUNK + BigInt(1) : floor;
-      ranges.push([from, cursor]);
-      if (from === floor) {
-        cursor = floor - BigInt(1);
-        break;
-      }
-      cursor = from - BigInt(1);
-    }
-    const pages = await Promise.all(ranges.map(([from, upto]) => fetchWindow(from, upto)));
-    for (const page of pages) {
       for (const log of page) {
         const args = log.args as { bountyId?: bigint; prompt?: string };
         if (args.bountyId === undefined || typeof args.prompt !== 'string') continue;
-        const id = args.bountyId.toString();
-        const entry = {
-          question: args.prompt,
-          tx: log.transactionHash as Hash,
-          block: log.blockNumber as bigint,
-        };
-        // Cache every creation seen, not only the requested ones: the list
-        // endpoint asks for a window and neighbouring pages benefit.
+        const key = args.bountyId.toString();
+        const entry = { question: args.prompt, tx: log.transactionHash as Hash, block: log.blockNumber as bigint };
         if (!createdCache || createdCache.key !== cacheKey(cfg)) {
           createdCache = { key: cacheKey(cfg), scannedTo: BigInt(0), byId: new Map() };
         }
-        createdCache.byId.set(id, entry);
-        if (needed.has(id)) found.set(id, entry);
+        createdCache.byId.set(key, entry);
+        if (needed.has(key)) found.set(key, entry);
+        // The id is unique per bounty, so the first matching chunk is final.
+        if (key === id) break;
       }
+      if (from === head) break;
+      from = to + BigInt(1);
     }
-    to = cursor;
   }
   return found;
 }
@@ -253,16 +240,18 @@ export async function listBounties(cfg: RouterConfig): Promise<BountySummary[]> 
   if (last < BigInt(1)) return [];
   const ids: bigint[] = [];
   for (let id = last; id >= BigInt(1) && ids.length < LIST_LIMIT; id--) ids.push(id);
-  const [states, created] = await Promise.all([
-    Promise.all(ids.map((id) => readBounty(cfg, id))),
-    createdEvents(cfg, new Set(ids.map((id) => id.toString()))),
-  ]);
+  // Sequential on purpose: Forno rate-limits parallel getLogs, so one
+  // scan at a time beats a fan-out that times out and retries as a herd.
+  const states: Awaited<ReturnType<typeof readBounty>>[] = [];
+  for (const id of ids) states.push(await readBounty(cfg, id));
+  const created = await createdEvents(cfg, new Set(ids.map((id) => id.toString())));
   return ids.map((id, i) => {
     const hit = created.get(id.toString());
+    const state = states[i]!;
     return {
       bountyId: id.toString(),
       question: hit?.question ?? '(question not found in logs)',
-      ...states[i],
+      ...state,
       createdTx: hit?.tx ?? null,
       createdBlock: hit?.block.toString() ?? null,
     };
