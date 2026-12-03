@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 
 // Guards the buy input-leg wiring: the module must exist, the decider must
 // route through it before the hosted brain, and the payment must go
-// through the tagged signer. These are source-level invariants — the live
+// through the tagged signer. These are source-level invariants ,  the live
 // call needs env + funds and is not exercised here.
 
 const buy = readFileSync(new URL('../agents/router/buy.ts', import.meta.url), 'utf8');

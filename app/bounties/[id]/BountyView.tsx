@@ -262,8 +262,8 @@ export function BountyView({ params }: { params: Promise<{ id: string }> }) {
                   title="No answers yet"
                   body={
                     phase === 'gathering'
-                      ? 'Contributors have not answered. Share the link with someone who can see this, or answer it yourself.'
-                      : 'Nobody answered before the deadline. The escrowed reward can be refunded to the requester.'
+                      ? 'No answers yet. Share the link with someone on the ground, or answer it yourself: the reward is already escrowed.'
+                      : 'Nobody answered before the deadline, so nothing was judged and no split was paid as truth. Anyone can refund the full escrow to the requester.'
                   }
                   action={
                     phase === 'gathering' ? (
@@ -360,11 +360,11 @@ export function BountyView({ params }: { params: Promise<{ id: string }> }) {
                     </>
                   )}
                   {(phase === 'settled' || phase === 'forced') && (
-                    <p className="text-sm leading-relaxed text-stone">This bounty is closed. The verdict above is final and on-chain.</p>
+                    <p className="text-sm leading-relaxed text-stone">This bounty is closed. The verdict above is final, settled on-chain, and auditable by anyone.</p>
                   )}
                   {phase === 'expired' && (
                     <p className="text-sm leading-relaxed text-stone">
-                      Closed with no answers. Anyone can call refundExpired on the escrow to return the reward.
+                      Closed with no answers, so nothing was judged and no split was paid. Anyone can call refundExpired on the escrow to return the full reward to the requester.
                     </p>
                   )}
                 </div>

@@ -4,6 +4,8 @@ import { Eyebrow } from '@/components/ui';
 const ESCROW = '0xfadc702a7c7da1bc1ca0c469c859ffdb5c71f0a6';
 const ESCROW_TX = '0x7c60bb0e7c3bd5db20707bddac527382a9e8a6c46d38b05b317dc91c14a0562c';
 const SETTLE_TX = '0x1702f653be6b83fdf0b4000089e3bd33adb2f39a89e7f1fcec0df08d99c81070';
+const BOUNTY_TX = '0xf098b3977765788cc636f7ac7c781b1fcad1b5eb071e0cbae9b2b233fb1a289f';
+const VERIFY_TX = '0x59a38a7fc8f2202c3622bca13f0745a2858fb5b72bfe768315710a095465ed99';
 
 function short(h: string) {
   return `${h.slice(0, 10)}...${h.slice(-6)}`;
@@ -11,12 +13,25 @@ function short(h: string) {
 
 /**
  * Proof that the full loop ran on Celo Mainnet: paid over HTTP, escrowed,
- * answered, settled. Both transactions carry the builder tag in trailing
- * calldata (visible in the raw input view on CeloScan, not the decoded one).
+ * answered, settled. Shown for bounty 15, the November 30 rehearsal run with
+ * matching answers from two wallets. All three transactions carry the builder
+ * tag in trailing calldata (visible in the raw input view on CeloScan).
  */
 export function VerifiedLoop() {
   const rows: Array<[string, ReactNode]> = [
-    ['Bounty', <span key="b">#1 · “What are we building after church service today?”</span>],
+    ['Bounty', <span key="b">#15 · “What is the current price of maize in Kisumu?”</span>],
+ [
+ 'Creation tx',
+ <a
+ key="c0"
+ href={`https://celoscan.io/tx/${BOUNTY_TX}`}
+ target="_blank"
+ rel="noreferrer"
+ className="font-mono text-ivory underline decoration-linestrong underline-offset-4 hover:decoration-ivory"
+ >
+ {short(BOUNTY_TX)} <span aria-hidden className="text-faint">↗</span>
+ </a>,
+ ],
     [
       'Escrow tx',
       <a
@@ -30,7 +45,7 @@ export function VerifiedLoop() {
       </a>,
     ],
     [
-      'Settlement tx',
+      'Verdict tx',
       <a
         key="s"
         href={`https://celoscan.io/tx/${SETTLE_TX}`}

@@ -35,14 +35,14 @@ export function CorridorProof() {
     [
       'Payouts',
       <span key="p">
-        725942189 cNGN each · <TxLink hash={PAYOUT_A} /> · <TxLink hash={PAYOUT_B} />
+        725942189 cNGN each (2 of 6 in the full proof set) · <TxLink hash={PAYOUT_A} /> · <TxLink hash={PAYOUT_B} />
       </span>,
     ],
     ['Builder code', <span key="t" className="font-mono">celo_b69952d23f53</span>],
   ];
   return (
     <section
-      aria-label="Stablecoin Corridors proof"
+      aria-label="Stablecoin Corridors proof (test run, November 30)"
       className="rounded-3xl border border-jade/40 bg-jade/[0.05] p-5 sm:p-6"
     >
       <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -66,8 +66,8 @@ export function CorridorProof() {
         ))}
       </dl>
       <p className="mt-3 text-xs leading-relaxed text-faint">
-        Rehearsal wallets, router-funded: proves the mechanic, not yet scored. The scored rerun
-        repeats these steps to independent wallets. Full evidence in PROOF.md.
+        Test run with router-funded wallets: proves the mechanic end to end. The scored run
+        repeats these six steps to independent, non-builder-funded wallets. Track 2 is an optional stretch, not scored yet. Full evidence in PROOF.md.
       </p>
     </section>
   );

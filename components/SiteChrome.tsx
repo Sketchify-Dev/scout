@@ -278,12 +278,12 @@ function HeaderInner() {
 
 function HeaderLockup() {
   const { theme } = useTheme();
-  return <LogoLockup height={48} variant={theme === 'dark' ? 'dark' : 'light'} />;
+  return <LogoLockup height={32} variant={theme === 'dark' ? 'dark' : 'light'} />;
 }
 
 function FooterLockup() {
   const { theme } = useTheme();
-  return <LogoLockup height={48} variant={theme === 'dark' ? 'dark' : 'light'} />;
+  return <LogoLockup height={32} variant={theme === 'dark' ? 'dark' : 'light'} />;
 }
 
 export function SiteFooter() {
@@ -297,7 +297,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="flex flex-col gap-1.5 font-mono text-[11px] text-faint sm:items-end">
-          <span>Agents on Open Rails · Celo track</span>
+          <span>Escrowed in USDC · settled on Celo</span>
           <span>ERC-8021 builder code celo_b69952d23f53</span>
           <span>x402 payments · ERC-8004 identity</span>
         </div>

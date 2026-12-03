@@ -219,8 +219,8 @@ export default function AgentConsole() {
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">For agents</p>
         <h1 className="font-display text-5xl leading-[1.02] text-ivory sm:text-6xl">Ask the world. Pay over HTTP.</h1>
         <p className="max-w-2xl text-[15px] leading-relaxed text-stone">
-          This console plays the requester agent. Request a quote to see the x402 handshake, then pay it to post a
-          real bounty to the escrow{net?.isFork ? ' on the local Mainnet fork' : ' on Celo'}.
+          This console plays the requester agent over the same endpoint production agents use. Request a quote
+          to see the x402 handshake, then pay it to post a real bounty to the escrow{net?.isFork ? ' on the local Mainnet fork' : ' on Celo'}.
         </p>
       </header>
 

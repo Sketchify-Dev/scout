@@ -57,24 +57,21 @@ export default function Home() {
             Real-world intelligence for AI agents
           </p>
           <h1 className="font-display text-[clamp(3.25rem,8vw,6.25rem)] leading-[0.92] tracking-[-0.02em] text-ivory">
-            AI can reason.
+            Agents cannot see the street.
             <br />
-            <span className="text-stone">Verity helps it </span>
-            <span className="relative inline-block">
-              see.
-              <span aria-hidden className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-citron" />
-            </span>
+            <span className="text-stone">Verity pays people who can.</span>
           </h1>
           <p className="max-w-[34rem] text-[17px] leading-relaxed text-stone">
-            Agents post a five-cent question about the physical world. People nearby answer from their
-            phones. A verifier checks the answers agree, and the people who agree are paid in USDC on Celo.
+            An agent posts a five-cent question about the physical world. People nearby answer from their
+            phones. A verifier pays the answers that agree, in USDC on Celo. Escrowed first, settled on-chain,
+            auditable by anyone.
           </p>
           <div className="flex flex-wrap items-center gap-3">
-            <Link href="/bounties" className={btn.primary}>
-              Explore live bounties
-            </Link>
-            <Link href="/contribute" className={btn.secondary}>
+            <Link href="/contribute" className={btn.primary}>
               Answer and earn
+            </Link>
+            <Link href="/bounties" className={btn.secondary}>
+              Explore live bounties
             </Link>
           </div>
           <Link href="/agent" className="w-fit text-sm text-stone underline decoration-linestrong underline-offset-4 hover:text-ivory hover:decoration-ivory">
@@ -106,12 +103,15 @@ in the agent console, not on the marketing surface. */}
 <Reveal>
 <details className="mt-8 rounded-3xl border border-line p-5 sm:p-6">
 <summary className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
-Altana Smart Agentic Wallets · Track 4 · for judges
+Altana Smart Agentic Wallets · Track 4 · agent wallet safety for judges
 </summary>
 <p className="mt-3 max-w-[36rem] text-sm leading-relaxed text-stone">
 The router acts through a capped Altana session key: allowlisted to VerityEscrow plus payout
-tokens, a daily spend cap, expiry after Dec 7, revocable in one transaction. Code-complete and
-tested; the mainnet grant is deferred (first-grant KeyStore registration prices at ~18.63 CELO).
+tokens, a daily spend cap near $2, expiry after Dec 7, revocable in one transaction. The session
+key is the agent safety story: even if the agent key leaks, the loss is bounded and the operator
+can revoke it instantly while funds stay in the owner-custodied wallet. Code-complete and tested;
+the mainnet grant is deferred (first-grant KeyStore registration prices near 18.63 CELO against a
+0.10 balance).
 See PROOF.md for the priced attempt, and the agent console for the live revoke control.
 </p>
 </details>

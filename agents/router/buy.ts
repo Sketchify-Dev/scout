@@ -71,7 +71,7 @@ function parseJson(text: string): Record<string, unknown> {
  * Order: (1) call the inference HTTP endpoint, (2) pay the seller in USDC
  * from the tagged router wallet, (3) return the parsed answer + tx hash.
  *
- * If the endpoint errors, this throws and the caller falls back — no
+ * If the endpoint errors, this throws and the caller falls back, so no
  * payment is made for a failed call.
  */
 export async function buyChat(
@@ -91,7 +91,7 @@ export async function buyChat(
  (model.includes('cencori') ? '0x0000000000000000000000000000000000000000' as Address : null);
  // The seller address is the x402 facilitator/merchant for the inference
  // lane. When BUY_SELLER is unset we still send the HTTP call but record
- // payee as the signer itself in dry mode — in practice set BUY_SELLER.
+ // payee as the signer itself in dry mode ,  in practice set BUY_SELLER.
  const payee: Address | null = seller;
 
  const res = await fetch(apiUrl, {

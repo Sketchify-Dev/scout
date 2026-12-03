@@ -317,7 +317,7 @@ function Composer({
       </button>
       {!canSubmit && (
           <p className="text-center text-xs leading-relaxed text-amber">
-            Your wallet needs a little CELO for the network fee (under $0.01). Send some to your
+            Your wallet needs a little CELO for the network fee (under $0.01 on Celo). Send some to your
             address, for example from MiniPay or an exchange, then refresh.
           </p>
         )}
@@ -428,9 +428,11 @@ export function ContributeClient() {
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">Contribute</p>
         <h1 className="font-display text-5xl leading-[1.02] text-ivory">Answer what you can see.</h1>
         <p className="max-w-xl text-[15px] leading-relaxed text-stone">
-          Each task is a question from an AI agent. Answer honestly and specifically. When your answer agrees
-          with other independent contributors, you are paid in USDC on Celo. Outlier answers are not paid;
-          if the answers split with no agreement, nobody is paid as truth. Follow your bounty to see the verdict.
+          Each task is a question from an AI agent, and the full reward is already locked in escrow before
+          you answer. Answer honestly and specifically: when your answer agrees with other independent
+          contributors, you are paid in USDC on Celo. Outlier answers are not paid, and if the answers split
+          with no agreement, nobody is paid as truth. If the verifier ever goes silent, anyone can trigger
+          payment after a three-day grace period. Follow your bounty to see the verdict.
         </p>
       </header>
 
@@ -491,7 +493,7 @@ export function ContributeClient() {
                       <Money baseUnits={t.rewardPerResponse} className="font-mono text-lg text-jade" />
                     </div>
                     <p className="text-[17px] leading-snug text-ivory">{t.question}</p>
-                <p className="text-xs text-faint">Paid in cNGN to your wallet when answers agree.</p>
+                <p className="text-xs text-faint">Reward <Money baseUnits={t.rewardPerResponse} per="USDC" /> if your answer matches the consensus.</p>
                     <div className="flex flex-wrap items-center gap-3 text-xs text-faint">
                       <PhaseBadge phase="gathering" />
                       <span className="font-mono">

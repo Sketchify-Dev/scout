@@ -98,9 +98,14 @@ function BountiesList() {
             Nothing here is sample data.
           </p>
         </div>
-        <Link href="/agent" className={`${btn.secondary} shrink-0`}>
-          Post a bounty
-        </Link>
+        <div className="flex shrink-0 flex-wrap gap-3">
+          <Link href="/contribute" className={btn.primary}>
+            Answer and earn
+          </Link>
+          <Link href="/agent" className={btn.secondary}>
+            Post a bounty
+          </Link>
+        </div>
       </div>
 
       {net?.isFork && (

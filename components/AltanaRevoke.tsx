@@ -35,7 +35,7 @@ export function AltanaRevoke() {
   return (
     <section
       aria-label="Altana session key demo"
-      className="rounded-3xl border border-linestrong bg-panel p-5 sm:p-6"
+      className="rounded-3xl border border-linestrong bg-surface p-5 sm:p-6"
     >
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-stone">
@@ -57,7 +57,7 @@ export function AltanaRevoke() {
           type="button"
           onClick={revoke}
           disabled={status === 'revoking' || status === 'revoked'}
-          className="rounded-full bg-citron px-5 py-2.5 text-sm font-medium text-ink disabled:opacity-50"
+          className="rounded-full bg-citron px-5 py-2.5 text-sm font-medium text-obsidian disabled:opacity-50 dark:text-obsidian"
         >
           {status === 'revoking' ? 'Revoking session...' : status === 'revoked' ? 'Session revoked' : 'Revoke session key'}
         </button>
@@ -67,7 +67,7 @@ export function AltanaRevoke() {
           Revoke tx: {tx}
         </p>
       )}
-      {error && <p className="mt-3 text-sm text-red-300">{error}</p>}
+      {error && <p className="mt-3 text-sm text-blood">{error}</p>}
       {status === 'revoked' && (
         <p className="mt-2 text-sm text-stone">
           The next escrow call returns FAILED from the relay. AltanaSigner turns that into an error so no
